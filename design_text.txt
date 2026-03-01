@@ -1,0 +1,990 @@
+﻿NEXURA
+Design Document
+Visual Language  Â·  Colour System  Â·  Typography  Â·  Components  Â·  Animations  Â·  Frontend Specifications
+This document is the single source of truth for every visual and interactive design decision in NEXURA. It specifies exactly how the product looks, feels, and moves â€” covering colours, typography, spacing, component anatomy, animation timings, visual effects, micro-interactions, dark and light modes, and screen-level frontend descriptions. Every designer, developer, and motion artist working on NEXURA must follow this document.
+#
+Section
+Page
+1
+Design Philosophy &amp; Brand Identity
+Page 2
+2
+Colour System â€” Dark Mode (Primary)
+Page 3
+3
+Colour System â€” Light Mode
+Page 5
+4
+Typography System
+Page 6
+5
+Spacing, Grid &amp; Layout
+Page 8
+6
+Iconography &amp; Illustration Style
+Page 9
+7
+Core UI Components
+Page 10
+8
+Animation &amp; Motion Language
+Page 14
+9
+Visual Effects &amp; Special FX
+Page 17
+10
+Screen-by-Screen Frontend Descriptions
+Page 19
+11
+Responsive &amp; Accessibility Rules
+Page 28
+12
+Dark Mode â†” Light Mode Switching
+Page 30
+SECTION 1  â€”  DESIGN PHILOSOPHY &amp; BRAND IDENTITY
+What NEXURA looks like and why
+1.1  The Design Ethos
+NEXURA&apos;s design is built on three pillars: Cosmic Intelligence, Warm Inclusivity, and Measurable Progress. Every visual decision â€” from the deep navy background to the gold accent on a score gauge â€” reinforces these pillars.
+Pillar
+What It Means
+How It Manifests
+Cosmic Intelligence
+The app feels like a command centre for your career. Dark, rich backgrounds with glowing accent elements suggest cutting-edge AI at work. Users should feel like they are operating something powerful.
+Deep navy backgrounds, glowing rings, light trails, particle effects behind key screens.
+Warm Inclusivity
+Despite its high-tech aesthetic, NEXURA must feel welcoming to a 19-year-old student from a Tier-3 city using a budget Android phone. No cold corporate sterility. Warmth through gold, rounded corners, friendly type sizes, and supportive micro-copy.
+Gold accents, 16px border radius on cards, Inter/Poppins body text, encouraging empty-state illustrations.
+Measurable Progress
+Every screen should make the user feel they are moving forward. Progress bars, score gauges, streaks, XP counters, and completion animations all reinforce forward momentum.
+Animated score counters, progress rings, streak flames, green completion pulses.
+1.2  Brand Personality in Visual Terms
+Intelligent â€” not cold. Powerful â€” not intimidating. Motivating â€” not overwhelming.
+Think: a fusion between Notion&apos;s calm, Duolingo&apos;s momentum-building, and a NASA mission control&apos;s precision.
+The brand colour is a deep, rich navy (#0D1B4B) warmed by a gold accent (#C9A84C). This pairing reads as both premium and approachable.
+The primary typeface pairing is Inter (UI / data) + Poppins (headings / marketing) â€” both Google Fonts, both free, both render perfectly on low-end Android devices.
+1.3  Design Principles
+Clarity First
+No decoration that does not serve function. Every visual element earns its place.
+Motion With Meaning
+Animations exist to confirm actions, convey progress, and delight â€” never to delay or distract.
+Accessible by Default
+WCAG 2.1 AA contrast ratios enforced. 16px minimum body text. Touch targets minimum 48x48dp.
+Language-Agnostic Layout
+Layouts must not break when Hindi or Tamil text is 30â€“40% longer than English equivalents. All text containers use flex/auto sizing.
+Progressive Disclosure
+Complex data (Employability Score breakdown, roadmap detail) is hidden behind taps. Initial view always clean.
+Emotional Honesty
+Error states are never harsh red walls. Success states are genuinely celebratory. Feedback is kind.
+SECTION 2  â€”  COLOUR SYSTEM â€” DARK MODE (PRIMARY)
+The default NEXURA visual theme
+2.1  Brand Core Colours
+Dark mode is NEXURA&apos;s primary and default mode. All screens are designed dark-first. The palette is inspired by a deep space aesthetic â€” navy void, gold stars, electric blue technology.
+#0A0E27
+#0D1B4B
+#1A56DB
+#3B82F6
+#C9A84C
+#F5C842
+Cosmic Void
+Page background
+Deep Navy
+Primary surface
+NEXURA Blue
+Primary CTA/links
+Sky Blue
+Hover / active
+Brand Gold
+Accent / score
+Bright Gold
+Streak / reward
+2.2  Semantic / State Colours
+These colours carry consistent meaning across the entire app regardless of theme. They must never be repurposed for decoration.
+#22C55E
+#F59E0B
+#EF4444
+#38BDF8
+#A855F7
+Success Green
+Complete / correct
+Warning Amber
+In-progress / caution
+Error Red
+Error / wrong
+Info Sky
+Tips / information
+XP Purple
+XP / gamification
+2.3  Surface &amp; Elevation System
+NEXURA uses elevation layers to create depth. Higher elevation = lighter surface. This follows Material Design&apos;s tonal elevation principle but adapted for the deep navy palette.
+#0A0E27
+#0D1B4B
+#111827
+#1F2937
+#374151
+Level 0 â€” Base
+Page bg
+Level 1 â€” Surface
+Default card
+Level 2 â€” Raised
+Elevated card
+Level 3 â€” Float
+Modal / sheet
+Level 4 â€” Overlay
+Tooltip / popover
+Glow Rule:  
+Cards on Level 1 and 2 can use a subtle box-shadow with the brand&apos;s blue or gold tinted glow: box-shadow: 0 0 24px rgba(26, 86, 219, 0.15). This makes them appear to float above the cosmic background.
+2.4  Text Colours on Dark
+Primary Text â€” #F9FAFB
+Used for all body text, labels, and content on dark surfaces. Near-white for maximum legibility.
+Secondary Text â€” #9CA3AF
+Used for metadata, timestamps, helper text, placeholder text. Muted grey.
+Disabled Text â€” #6B7280
+Used for inactive UI elements, placeholders in empty fields.
+On-Blue Text â€” #FFFFFF
+Text that sits directly on NEXURA Blue buttons or cards. Pure white.
+On-Gold Text â€” #0A0E27
+Text on gold accent areas. Deep navy for contrast (gold is light).
+Link Text â€” #3B82F6
+Hyperlinks, in-content action text. Bright blue, underlined on hover.
+2.5  Gradient Definitions
+Gradients are used sparingly and intentionally â€” for hero backgrounds, score gauges, and celebration states only.
+Hero Background Gradient
+linear-gradient(135deg, #0A0E27 0%, #0D1B4B 50%, #0A1A3A 100%) â€” deep space feel for splash and welcome screens.
+CTA Button Gradient
+linear-gradient(90deg, #1A56DB 0%, #3B82F6 100%) â€” left-to-right blue gradient for primary buttons. On hover, reverses direction.
+Score Gauge Ring Gradient
+conic-gradient from #EF4444 (0%) through #F59E0B (50%) to #22C55E (100%) â€” traffic-light scoring ring.
+Gold Shimmer Gradient
+linear-gradient(90deg, #C9A84C 0%, #F5C842 50%, #C9A84C 100%) â€” used on streak counter and XP badge. Animated shimmer effect.
+Card Border Gradient
+Used as a 1px gradient border on featured cards: border-image: linear-gradient(135deg, #1A56DB, #C9A84C) 1.
+Roadmap Progress Gradient
+linear-gradient(180deg, #1A56DB 0%, #22C55E 100%) â€” vertical gradient on roadmap timeline track.
+SECTION 3  â€”  COLOUR SYSTEM â€” LIGHT MODE
+Secondary theme, user-selectable
+3.1  Light Mode Philosophy
+Light mode is clean, airy, and professional. It uses the same brand blue and gold but on white/off-white surfaces. Light mode should feel like a premium productivity tool â€” think Linear or Notion&apos;s white theme.
+#F8FAFF
+#FFFFFF
+#F1F5F9
+#E2E8F0
+#1A56DB
+#C9A84C
+Page Background
+App bg
+Card Surface
+Default card
+Subtle Surface
+Input bg / alt card
+Border
+Dividers, outlines
+NEXURA Blue
+Same primary blue
+Brand Gold
+Same gold accent
+3.2  Light Mode Text Hierarchy
+Primary Text â€” #0F172A
+Near-black for maximum contrast on white.
+Secondary Text â€” #475569
+Slate for subtitles, metadata, helper text.
+Placeholder Text â€” #94A3B8
+Muted blue-grey for input placeholders.
+Disabled Text â€” #CBD5E1
+Very light for disabled UI.
+On-Blue Text â€” #FFFFFF
+Pure white on all blue interactive elements.
+On-Gold Text â€” #1A1A1A
+Very dark on gold areas.
+Dark Mode â€” Key Values
+Background: #0A0E27
+Card surface: #0D1B4B
+Text: #F9FAFB
+Border: #374151
+Input bg: #111827
+Shadow: rgba(26,86,219,0.2)
+Light Mode â€” Key Values
+Background: #F8FAFF
+Card surface: #FFFFFF
+Text: #0F172A
+Border: #E2E8F0
+Input bg: #F1F5F9
+Shadow: rgba(0,0,0,0.08)
+SECTION 4  â€”  TYPOGRAPHY SYSTEM
+Typefaces, scales, weights, and usage rules
+4.1  Typeface Selection
+Display / Marketing â€” Poppins
+Semi-bold (600) and Bold (700). Used for screen titles, onboarding headlines, celebration messages, and any text that must make an emotional impact. Download: Google Fonts.
+UI / Body â€” Inter
+Regular (400), Medium (500), Semi-bold (600). The workhorse typeface for all body copy, labels, input text, metadata, and navigation. Designed specifically for screen legibility.
+Code / Debug â€” JetBrains Mono
+Regular (400). Used exclusively in the Code Debug Explainer for code display, error highlighting, and the inline code editor. Monospace for perfect alignment.
+Fallback Stack
+Poppins â†’ &apos;Segoe UI&apos; â†’ Arial â†’ sans-serif. Inter â†’ &apos;Helvetica Neue&apos; â†’ Arial â†’ sans-serif. JetBrains Mono â†’ &apos;Fira Code&apos; â†’ &apos;Courier New&apos; â†’ monospace.
+4.2  Type Scale â€” Mobile (Primary)
+NEXURA is mobile-first. All sizes below are specified in sp (scale-independent pixels) for mobile / rem for web. 1sp â‰ˆ 1rem â‰ˆ 16px at default device settings.
+Role / Usage
+Typeface
+Size / Weight
+Example
+Display / Hero
+Poppins
+32sp / 700 Bold
+From Learning to Earning
+Screen Title (H1)
+Poppins
+28sp / 700 Bold
+Your Employability Score
+Section Header (H2)
+Poppins
+22sp / 600 SemiBold
+Skill Gap Analysis
+Subsection (H3)
+Inter
+18sp / 600 SemiBold
+Technical Skills
+Body Large
+Inter
+16sp / 400 Regular
+Your resume has been analysed.
+Body Regular
+Inter
+15sp / 400 Regular
+Complete today&apos;s tasks to keep your streak.
+Body Small
+Inter
+13sp / 400 Regular
+Last updated 2 minutes ago
+Label / Tag
+Inter
+12sp / 500 Medium
+HIGH PRIORITY
+Caption / Metadata
+Inter
+11sp / 400 Regular
+Uploaded just now
+Button Text
+Inter
+15sp / 600 SemiBold
+Start My Roadmap
+Tab Label
+Inter
+11sp / 500 Medium
+INTERVIEW
+Code
+JetBrains Mono
+14sp / 400 Regular
+def calculate_score():
+Score Number
+Poppins
+56sp / 700 Bold
+67
+Streak Counter
+Poppins
+24sp / 700 Bold
+12
+4.3  Typography Rules
+Line height: Body text uses 1.6x line height. Headings use 1.2x. Code uses 1.8x for readability.
+Letter spacing: Headings (H1, H2) use -0.02em (slightly tightened). Labels and tags use +0.08em (slightly widened for small caps feel). Body uses 0 (default).
+Paragraph max-width: On tablet and web, body text max-width is 680px to maintain comfortable reading line lengths (60â€“75 characters per line).
+All caps: Used ONLY for tab labels and status badges (e.g., &apos;HIGH PRIORITY&apos;, &apos;COMPLETE&apos;). Never for body text or headings.
+Truncation: Long text truncated with ellipsis (...) after 2 lines on card titles. Full text shown on detail screens.
+Regional languages: When rendered in Hindi, Tamil, or other Indic scripts, body size increases to 16sp minimum. Indic script fonts (Noto Sans Devanagari, Noto Sans Tamil) are loaded as supplementary font packages.
+SECTION 5  â€”  SPACING, GRID &amp; LAYOUT SYSTEM
+8pt grid, layout rules, safe zones
+5.1  The 8-Point Grid
+All spacing in NEXURA is a multiple of 8dp. This creates visual rhythm and makes handoff between design and development frictionless.
+Value
+Name
+When to Use
+4dp
+Extra-tight spacing
+Between icon and its label, between a badge and its text
+8dp
+Tight spacing
+Between list items, between small tags, inner icon padding
+12dp
+Compact spacing
+Between form field label and input border
+16dp
+Default spacing
+Standard internal card padding, between paragraphs
+24dp
+Medium spacing
+Between card sections, between form fields
+32dp
+Large spacing
+Between major sections on a screen
+48dp
+XL spacing
+Between screen sections separated by dividers
+64dp+
+Hero spacing
+Top padding on splash/welcome screens
+5.2  Layout Grid
+Mobile Layout
+Single-column fluid layout. 16dp horizontal margin on each side. Content area = screen width - 32dp.
+Tablet Layout
+Two-column grid (e.g., sidebar + main content). 24dp gutters. Sidebar fixed at 240dp.
+Web Layout
+12-column grid, 1280px max container width, 24dp gutters, 48dp horizontal page margins. Content max-width: 1140px.
+Card Grid â€” 2-col
+Used for Career Track selector and Feature cards. Cards have 12dp gap between them.
+Card Grid â€” 3-col
+Used only on tablet/web for Skill Gap category cards.
+Bottom Navigation Bar
+Fixed to bottom of screen, 56dp tall, 5 icons max, safe-area-inset-bottom respected on iOS.
+5.3  Component Sizing Rules
+Touch Target Minimum
+48 x 48dp for all tappable elements. Visual size can be smaller; hit area extended with padding.
+Primary Button
+Height: 52dp. Min width: 200dp. Horizontal padding: 24dp. Border radius: 12dp.
+Secondary Button
+Height: 48dp. Same radius. Uses outlined style (2dp border in NEXURA Blue).
+Input Field
+Height: 56dp. Border radius: 12dp. 16dp horizontal padding. Label floats on focus.
+Card â€” Default
+Border radius: 16dp. Padding: 16dp. Min height: none (content-driven).
+Card â€” Feature (large)
+Border radius: 20dp. Padding: 20dp. Often has gradient border or glow.
+Chip / Tag
+Height: 28dp. Horizontal padding: 12dp. Border radius: full (pill shape = 14dp).
+Modal Sheet
+Border radius: 20dp top-left and top-right, 0dp bottom. Slides up from bottom.
+Avatar / Icon Avatar
+Default: 40dp. Large (profile page): 80dp. Border radius: 50% (circle).
+Progress Bar
+Height: 8dp. Border radius: 4dp (fully rounded ends).
+Score Gauge Ring
+Outer diameter: 140dp (mobile), 180dp (web). Stroke width: 14dp.
+Bottom Sheet Handle
+4dp x 36dp pill. 8dp from top of sheet.
+SECTION 6  â€”  ICONOGRAPHY &amp; ILLUSTRATION STYLE
+Icons, illustrations, and visual language
+6.1  Icon Library
+Primary Library
+Phosphor Icons (MIT license). Consistent weight across all sizes. Duotone variant used for feature highlights and empty states.
+Icon Style
+Duotone (two-tone fill) for feature icons displayed large (24dp+). Regular (outline, 1.5 stroke weight) for navigation and UI icons (16â€“20dp).
+Icon Sizes
+Navigation: 24dp. Inline UI icons: 20dp. Feature card icons: 32dp. Empty state icons: 64dp. Badge/micro icons: 16dp.
+Icon Colours (Dark Mode)
+Default: #9CA3AF. Active/selected: #3B82F6. Success: #22C55E. Warning: #F59E0B. Error: #EF4444. On accent bg: #FFFFFF.
+Never Use
+Flat filled icons without a style system, random icon weights, icons at non-standard sizes that break the grid.
+6.2  Illustration Style
+Style
+3D-style isometric illustrations with a dark cosmic background. Characters are diverse â€” include students with Indian features, casual clothing, multiple skin tones. No generic corporate clipart.
+Palette Within Illustrations
+Illustrations use the same brand palette: deep navy background, blue glow effects, gold highlights on key elements. Characters rendered in warm mid-tones.
+Character Design
+Rounded, friendly proportions. Not hyper-realistic. Think Duolingo characters but more grounded and less cartoonish. No gender stereotypes.
+Usage Contexts
+Empty states, onboarding screens, success celebrations, and error pages. Never used as decoration inside content areas.
+Lottie Animations
+All illustrations that animate (e.g., celebration confetti, AI avatar speaking) are delivered as Lottie JSON files for smooth, lightweight playback on mobile.
+File Formats
+Static illustrations: SVG (web) / WebP (mobile). Animated illustrations: Lottie JSON. No PNG for large illustrations.
+6.3  The AI Avatar
+NEXURA&apos;s AI guide is represented by a glowing animated avatar â€” not a chatbot bubble, not a robot cartoon. It is a pulsing, neural-network-inspired sphere of light that appears during: mock interview screens, Ask AI chat panels, analysis loading states, and coaching feedback moments.
+Shape: Smooth sphere with inner orbital rings that rotate slowly (CSS/Lottie animation).
+Colour: Core is NEXURA Blue (#1A56DB) with gold (#C9A84C) orbital ring accents.
+Idle state: Gentle slow pulse (scale 1.0 â†’ 1.05 â†’ 1.0 over 3s, easeInOut).
+Speaking state: Orbital rings speed up (rotation: 8s â†’ 2s). Core brightness increases.
+Thinking state: Orbital rings pause. Core glows amber (#F59E0B) instead of blue.
+Success state: Core flashes green (#22C55E), emits a burst ring that expands and fades.
+SECTION 7  â€”  CORE UI COMPONENTS
+Anatomy, states, and visual specifications for every component
+7.1  Primary Button
+Primary CTA Button
+&lt;Button variant=&apos;primary&apos; /&gt;
+Background: linear-gradient(90deg, #1A56DB 0%, #3B82F6 100%)
+Text: #FFFFFF, 15sp, Inter SemiBold (600)
+Height: 52dp. Border radius: 12dp. Horizontal padding: 24dp
+Shadow: 0 4px 16px rgba(26, 86, 219, 0.40) â€” blue glow shadow beneath button
+HOVER: Gradient reverses (right-to-left). Shadow deepens to rgba(26,86,219,0.55). Scale: 1.02.
+ACTIVE/PRESSED: Scale 0.97. Shadow collapses to 0 2px 8px. Brightness drops 10%.
+LOADING: Spinner appears left of text. Text changes to &apos;Please wait...&apos;. Pointer events: none.
+DISABLED: Background becomes #374151. Text #6B7280. No shadow. No hover effect.
+TRANSITION: all 200ms cubic-bezier(0.4, 0, 0.2, 1)
+7.2  Secondary Button
+Secondary Outlined Button
+&lt;Button variant=&apos;secondary&apos; /&gt;
+Background: transparent
+Border: 2dp solid #1A56DB
+Text: #1A56DB, 15sp, Inter SemiBold (600)
+Height: 48dp. Border radius: 12dp. Horizontal padding: 24dp
+HOVER: Background fills with rgba(26,86,219,0.08). Border brightens to #3B82F6.
+ACTIVE/PRESSED: Background rgba(26,86,219,0.16). Scale 0.97.
+DISABLED: Border #374151. Text #6B7280.
+TRANSITION: all 200ms ease
+7.3  Input Field
+Text Input Field
+&lt;Input /&gt; / &lt;TextArea /&gt;
+Background: #111827 (dark) / #F1F5F9 (light)
+Border: 1dp solid #374151 (dark) / #E2E8F0 (light). Border radius: 12dp.
+Height: 56dp (single line). Min-height: 120dp for multiline TextArea.
+Padding: 16dp horizontal, 16dp vertical.
+Placeholder: Inter 15sp #6B7280
+Label: Floating label. Resting: inside field, 15sp #9CA3AF. Focused/filled: floats above, 11sp #3B82F6, animates upward over 150ms.
+FOCUSED: Border becomes 2dp solid #1A56DB. Subtle inner glow: box-shadow inset 0 0 0 4px rgba(26,86,219,0.15).
+ERROR: Border 2dp solid #EF4444. Error message appears below field in 12sp #EF4444.
+SUCCESS: Border 2dp solid #22C55E. Green tick icon appears inside field right-side.
+Character counter (when maxLength set): bottom-right, 11sp #9CA3AF.
+TRANSITION: border-color 150ms ease, box-shadow 150ms ease
+7.4  Card Component
+Content Card
+&lt;Card /&gt; â€” default elevation 1
+Background: #0D1B4B (dark) / #FFFFFF (light)
+Border: 1dp solid rgba(55,65,81,0.5) (dark) / rgba(226,232,240,1) (light)
+Border radius: 16dp
+Padding: 16dp
+Default shadow: 0 2px 8px rgba(0,0,0,0.25) (dark) / 0 2px 8px rgba(0,0,0,0.06) (light)
+HOVER (tappable cards): shadow deepens â€” 0 8px 24px rgba(26,86,219,0.20). Border tints blue: rgba(26,86,219,0.3).
+ACTIVE (pressed): scale 0.98. shadow collapses.
+FEATURED variant: 1dp gradient border (linear-gradient(135deg, #1A56DB, #C9A84C)). Stronger glow shadow.
+TRANSITION: box-shadow 200ms ease, border-color 200ms ease, transform 120ms ease
+7.5  Progress Bar
+Progress Bar
+&lt;ProgressBar /&gt;
+Track background: #1F2937 (dark) / #E2E8F0 (light). Height: 8dp. Border radius: 4dp.
+Fill: linear-gradient(90deg, #1A56DB, #22C55E) for skill/roadmap progress.
+Fill: linear-gradient(90deg, #EF4444, #F59E0B, #22C55E) for Employability Score progress.
+Fill animates from current value on mount: width 0% â†’ actual%, duration 800ms, cubic-bezier(0.4,0,0.2,1) easing.
+On value change: fill transitions smoothly over 600ms.
+Optional shimmer: after fill animation completes, a 1s shimmer sweep plays once (translucent white band sweeps left to right).
+Label above bar (optional): &apos;Week 2 â€” 45% complete&apos;, Inter 13sp #9CA3AF
+7.6  Score Gauge Ring
+Employability Score Gauge
+&lt;ScoreGauge value={67} /&gt;
+Outer container: 140dp circle (mobile), 180dp (web).
+Track ring: full circle, 14dp stroke, #1F2937 background.
+Fill ring: arc from top (0deg), clockwise, conic-gradient. Length = value/100 * 360deg.
+Colour mapping: 0â€“39 = #EF4444 (red), 40â€“69 = #F59E0B (amber), 70â€“100 = #22C55E (green). Smooth gradient transitions between ranges.
+Centre text: score number in Poppins 56sp Bold + small &apos;Employability Score&apos; label below in Inter 12sp.
+MOUNT ANIMATION: ring fills from 0 to value over 1200ms with ease-out. Number counter ticks from 0 to value synchronised with ring fill.
+VALUE CHANGE: ring smoothly transitions to new value over 800ms. Counter re-ticks from old to new value.
+Outer glow: box-shadow 0 0 32px rgba(colour,0.4) where colour matches current band (red/amber/green).
+7.7  Skill Gap Bar Chart
+Skill Gap Comparison Chart
+&lt;SkillGapChart /&gt;
+Library: Recharts (React) or MPAndroidChart (native Android).
+Type: Grouped vertical bar chart. Two bars per skill: Required (gold #C9A84C) and Current (blue #1A56DB).
+X-axis: skill names, 11sp Inter, angled 45deg if &gt; 5 skills.
+Y-axis: 0â€“10 scale. Gridlines: subtle #1F2937.
+MOUNT ANIMATION: bars grow from 0 height upward, staggered: required bar grows first (400ms), current bar follows (400ms, 200ms delay). Easing: ease-out.
+GAP HIGHLIGHT: a translucent red band (#EF4444 at 15% opacity) fills the gap between required and current bar where a deficit exists.
+TOOLTIP: tap/hover on any bar shows exact value, bar label, and &apos;gap = X points&apos; in a floating card.
+Responsive: scrollable horizontally on mobile if &gt; 6 skills.
+7.8  Bottom Navigation Bar
+Bottom Navigation
+&lt;BottomNavBar /&gt;
+Height: 56dp + safe-area-inset-bottom (accounts for iPhone home bar).
+Background: #0D1B4B (dark) / #FFFFFF (light). Top border: 1dp #374151.
+5 items maximum: Home, Roadmap, Practice, Interview, Profile.
+Icon size: 24dp. Label: 10sp Inter Medium, visible always (not just on active).
+INACTIVE state: icon #6B7280, label #6B7280.
+ACTIVE state: icon #1A56DB, label #1A56DB. Icon fills with Duotone variant. Pill-shaped background behind icon: 48dp wide, 32dp tall, background rgba(26,86,219,0.15), border-radius 16dp.
+ACTIVE INDICATOR ANIMATION: pill slides horizontally from previous active tab to new one (spring animation: stiffness 300, damping 30).
+Tab switch feedback: icon scales 1.0 â†’ 1.2 â†’ 1.0 over 200ms on tap.
+Notification badge: small red circle (16dp) top-right of icon. Shows count. Pulses once on new notification.
+SECTION 8  â€”  ANIMATION &amp; MOTION LANGUAGE
+Timing, easing, every named animation
+8.1  Motion Philosophy
+Motion in NEXURA follows two rules: (1) Every animation must convey meaning. (2) No animation should feel slow. The target perception is &apos;snappy but smooth&apos; â€” interactions feel instant, transitions feel intentional.
+Instant (0ms)
+Used for: state toggles that feel binary (checkbox tick, radio select). No animation needed.
+Quick (100â€“150ms)
+Used for: micro-interactions (button press scale, icon colour change, focus ring). Easing: ease-out.
+Standard (200â€“300ms)
+Used for: most UI transitions (card hover, bottom sheet slide, menu open). Easing: cubic-bezier(0.4, 0, 0.2, 1).
+Deliberate (400â€“600ms)
+Used for: page transitions, modal open/close, progress bar fill on mount. Easing: ease-out.
+Storytelling (800â€“1200ms)
+Used for: score gauge fill, number counter, celebration sequences. Easing: ease-out or spring.
+Never exceed 1500ms
+For any single animation except Lottie celebration sequences which can run to their natural length (~2â€“3s) without user input.
+8.2  Easing Reference
+ease-out (deceleration)
+Most used easing. Things enter the screen and decelerate to rest â€” natural. CSS: cubic-bezier(0, 0, 0.2, 1).
+ease-in (acceleration)
+Things leaving the screen accelerate out â€” like throwing an object. CSS: cubic-bezier(0.4, 0, 1, 1).
+ease-in-out (standard)
+Symmetrical. Used for elements that move in a contained space (drawer, accordion). CSS: cubic-bezier(0.4, 0, 0.2, 1).
+Spring (bouncy)
+Used for celebration elements, streak badge, and tab indicator pill. Achieved with Reanimated/spring physics: stiffness 300, damping 28, mass 1.
+Linear
+Used only for continuous rotation animations (loading spinner, AI avatar orbital rings).
+8.3  Complete Animation Catalogue
+Animation Name
+Trigger
+Duration / Easing
+Description
+Splash Fade-In
+App launch
+800ms / ease-out
+NEXURA logo and tagline fade in from opacity 0. Tagline delayed 300ms after logo.
+Welcome Hero Slide
+Welcome screen mount
+600ms / ease-out
+Hero illustration slides up from 40px below while fading in.
+Button Press Scale
+Any button tap
+120ms / ease-out
+Button scales from 1.0 â†’ 0.97 on press, 1.0 on release.
+Button Hover Glow
+Desktop/web hover
+200ms / ease
+Shadow intensity increases. Gradient reverses direction.
+Page Transition â€” Push
+Navigate forward
+300ms / ease-out
+New screen slides in from right. Old screen slides out to left.
+Page Transition â€” Pop
+Navigate back
+300ms / ease-in-out
+Current screen slides out to right. Previous screen reveals from left.
+Modal Sheet Rise
+Open bottom sheet
+400ms / cubic spring
+Sheet rises from bottom. Backdrop fades in simultaneously.
+Modal Sheet Drop
+Close bottom sheet
+300ms / ease-in
+Sheet drops to bottom. Backdrop fades out.
+Card Hover Lift
+Mouse hover on card
+200ms / ease
+Card shadow deepens. Border tints blue. Scale 1.005.
+Card Tap Press
+Touch press on card
+120ms / ease-out
+Card scales to 0.98.
+Accordion Open
+Tap expandable section
+300ms / ease-out
+Height expands from 0 to auto. Chevron rotates 0deg â†’ 180deg.
+Upload Drop Pulse
+File drag-over on drop zone
+continuous loop
+Drop zone border colour pulses: #1A56DB â†’ #3B82F6 â†’ #1A56DB. 800ms per cycle.
+Progress Bar Fill
+Screen mount
+800ms / ease-out
+Bar fills from 0% to actual width. Shimmer sweeps once on complete.
+Score Gauge Fill
+Screen mount
+1200ms / ease-out
+Ring arc draws clockwise from 0 to value. Number counter increments sync&apos;d.
+Score Counter Tick
+Score change
+800ms / ease-out
+Number ticks from old to new value. Each digit flips individually.
+Skill Bar Chart Rise
+Chart mount
+400ms each / ease-out
+Bars grow from baseline upward. Required bar first, current bar 200ms later.
+Streak Flame Flicker
+On streak display
+continuous loop
+Flame icon gently scales 1.0 â†’ 1.08 â†’ 0.97 â†’ 1.0 over 1.6s. Repeats.
+XP Badge Pop
+XP awarded
+spring(300,28)
+Badge scales 0 â†’ 1.3 â†’ 1.0 with spring. Number counts up.
+Confetti Burst
+Task/day completion
+2s Lottie
+200 colourful confetti particles burst from screen centre and fall with gravity.
+Correct Answer Flash
+Quiz correct answer
+400ms
+Answer card background flashes from current â†’ #22C55E â†’ slightly lighter green. Scale 1.0 â†’ 1.02 â†’ 1.0.
+Wrong Answer Shake
+Quiz wrong answer
+500ms
+Answer card shakes horizontally: 0 â†’ -8px â†’ 8px â†’ -6px â†’ 6px â†’ 0. Background flashes red. Easing: none (keyframes).
+Recording Pulse
+Active voice recording
+continuous loop
+Microphone button pulses a red ring outward: scale 1.0 â†’ 1.4, opacity 1 â†’ 0, 1200ms. Repeats.
+Waveform Animation
+Voice recording active
+real-time
+Audio waveform bars animate heights in sync with microphone input amplitude.
+AI Avatar Pulse
+Idle AI state
+continuous loop
+Avatar sphere gently scales 1.0 â†’ 1.05 â†’ 1.0 over 3s. Linear, repeating.
+AI Avatar Speaking
+AI voice active
+continuous loop
+Orbital rings speed up (rotation 8s â†’ 2s). Core glow intensifies.
+Thinking State
+AI processing
+continuous loop
+Orbital rings pause. Core colour shifts to amber (#F59E0B). Subtle shimmer.
+Success Ring Burst
+AI task complete
+600ms
+A ring expands outward from AI avatar and fades: scale 1.0 â†’ 2.5, opacity 0.8 â†’ 0.
+Roadmap Day Complete
+Mark task as done
+400ms spring
+Day circle changes from open â†’ filled green tick. Scale 1.0 â†’ 1.3 â†’ 1.0.
+Streak Milestone
+New streak record
+1500ms Lottie
+Stars burst around streak number. Number bounces with spring animation.
+Notification Badge Pulse
+New notification
+once, 600ms
+Badge circle scales 1.0 â†’ 1.5 â†’ 1.0. Red pulse ring expands and fades.
+Floating Label
+Input field focus
+150ms / ease
+Label text floats from inside field to above. Font size 15sp â†’ 11sp.
+Tab Indicator Slide
+Tab switch
+spring(300,30)
+Pill slides horizontally to new active tab using spring physics.
+Loading Spinner
+Any async operation
+continuous / linear
+3-segment arc rotates 360deg every 800ms. Segment gaps create illusion of speed.
+Analysis Step Complete
+Each AI pipeline step
+300ms
+Step label gets a green tick that scales in: 0 â†’ 1.1 â†’ 1.0.
+Shimmer Skeleton
+Content loading
+continuous loop
+Placeholder skeleton blocks show animated shimmer (light sweep L â†’ R, 1.5s per cycle).
+SECTION 9  â€”  VISUAL EFFECTS &amp; SPECIAL FX
+Glow, particles, shimmer, and premium polish
+9.1  Glow Effects
+Glow effects create the &apos;cosmic intelligence&apos; feeling. They are always subtle and layered â€” never garish neon. Glow is the primary tool for directing user attention.
+Button Blue Glow
+box-shadow: 0 4px 16px rgba(26, 86, 219, 0.40). Intensifies to 0.60 on hover. Applied to all primary CTA buttons.
+Score Gauge Glow
+The score ring casts an outer glow matching its current colour band: red/amber/green. box-shadow: 0 0 32px rgba(colour, 0.4). Changes smoothly as score changes.
+Card Feature Glow
+Featured cards (current roadmap week, next interview) have a permanent subtle glow: box-shadow: 0 8px 40px rgba(26, 86, 219, 0.15). Stronger on hover.
+Gold Accent Glow
+Any gold element (streak counter, XP badge, brand logo) casts a warm gold glow: box-shadow: 0 0 20px rgba(201, 168, 76, 0.35).
+AI Avatar Core Glow
+The AI avatar sphere has a radial gradient outer glow that breathes with the pulse animation. At peak pulse: filter: drop-shadow(0 0 24px rgba(59, 130, 246, 0.6)).
+Input Focus Ring Glow
+On focus: box-shadow: 0 0 0 4px rgba(26, 86, 219, 0.20). Fades in over 150ms.
+Success Green Glow
+When a task is marked complete or an answer is correct: element briefly emits a green glow: box-shadow: 0 0 24px rgba(34, 197, 94, 0.5), fades over 800ms.
+9.2  Particle Effects
+Particle effects are used sparingly for maximum impact â€” at celebration moments and in the splash/welcome background only.
+Background Star Particles (Splash/Welcome)
+A canvas layer behind the hero illustration renders 60â€“80 tiny dots (radius: 1â€“3px) in white/light blue with varying opacity (0.2â€“0.6). They drift very slowly (0.2px/frame). This creates the cosmic void feeling. Stops after onboarding is complete â€” not on every screen.
+Confetti Burst (Task/Day Complete)
+200 particles. Shapes: rectangles and circles. Colours: NEXURA Blue, Brand Gold, Success Green, Info Sky, XP Purple. Physics: initial velocity burst upward from screen centre, gravity pulls down. Rotation applied. Fade out after 1.5s. Implemented as Lottie JSON.
+XP Spark Trail (XP Awarded)
+When XP is earned, 8â€“12 tiny gold spark particles radiate outward from the XP badge and fade within 600ms. Fast, subtle, satisfying.
+Streak Fire Particles
+The streak flame icon has 4â€“6 rising ember particles drifting upward and fading. Constant, subtle loop. Implemented as Lottie.
+Score Ring Completion Spark
+When the score gauge fills to its target value, a brief spark burst (12 particles) fires from the endpoint of the arc. Gold coloured. Duration: 400ms.
+9.3  Shimmer &amp; Skeleton Loading
+Skeleton Screen Rule
+Every screen that loads asynchronous data shows skeleton placeholders â€” not a spinner in the middle of empty space. Skeletons match the exact shape of the content they represent.
+Skeleton Shape
+Rounded rectangles (#1F2937 on dark / #E2E8F0 on light). Border radius matches the content item it represents.
+Shimmer Animation
+A translucent gradient band sweeps left to right across all skeleton elements simultaneously: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent). Duration: 1500ms per sweep. Repeats continuously until data loads.
+Transition from Skeleton to Content
+Content fades in over 200ms (opacity 0 â†’ 1) as it replaces the skeleton. Individual items stagger 50ms apart to create a natural cascade feel.
+Card Shimmer Variant
+For loading states within already-visible cards (e.g., a chart loading), a shimmer overlay covers the card content rather than replacing it with skeletons.
+9.4  Glassmorphism â€” Selective Use
+Glassmorphism (frosted glass panels) is used in one specific context: the floating &apos;Ask AI&apos; chat panel that slides up during tasks and interview screens. It should feel like a HUD overlay rather than a solid panel.
+Background: rgba(13, 27, 75, 0.75) â€” semi-transparent deep navy.
+Backdrop filter: blur(20px) â€” frosted glass blur of content beneath.
+Border: 1dp solid rgba(59, 130, 246, 0.3) â€” translucent blue border.
+Used ONLY on the Ask AI panel, interview pause overlay, and notification toast on dark backgrounds.
+Never used as a card background in light mode. Never applied to interactive controls.
+9.5  Haptic Feedback Specification (Mobile)
+Light Haptic (Selection)
+Triggered on: tab switch, radio/checkbox toggle, list item selection. Use: UIImpactFeedbackGenerator.impactOccurred(.light) (iOS) / HapticFeedbackConstants.CLOCK_TICK (Android).
+Medium Haptic (Impact)
+Triggered on: button press, card tap, answer submission. Use: .medium impact.
+Heavy Haptic (Success)
+Triggered on: task completion, correct answer, day streak. Use: UINotificationFeedbackGenerator.notificationOccurred(.success).
+Error Haptic
+Triggered on: wrong answer, validation error, failed action. Use: .error notification feedback. Plays alongside shake animation.
+Never Use Haptics For
+Background processes, auto-playing content, scroll events, hover states. Haptics are for intentional user actions only.
+SECTION 10  â€”  SCREEN-BY-SCREEN FRONTEND DESCRIPTIONS
+Visual layout and appearance of every major screen
+10.1  Splash Screen
+Background
+Full screen: linear-gradient(135deg, #0A0E27 0%, #0D1B4B 60%, #0A1A3A 100%). Subtle star particles drifting slowly.
+Logo
+NEXURA wordmark centred horizontally and vertically. Poppins 48sp Bold #FFFFFF. Below it: &apos;From Learning to Earning&apos; in Poppins 18sp Regular #C9A84C (gold).
+Logo Animation
+On mount: logo fades in from opacity 0 over 800ms + slides up from translateY(20px). Gold tagline fades in 300ms later.
+Loading Indicator
+Thin circular progress ring (32dp, 2dp stroke, #1A56DB) beneath logo. Rotates continuously at 1s per revolution.
+Status Bar
+Hidden (immersive full-screen experience on mobile). White text on dark, edge-to-edge on iOS.
+10.2  Welcome / Onboarding Screen
+Background
+Same cosmic gradient as splash. Star particles continue from splash.
+Hero Area (top 55% of screen)
+Full-bleed Lottie illustration: student at laptop with glowing career trajectory arc rising from screen to sky. Background of illustration matches app background for seamless integration.
+Content Area (bottom 45%)
+White card with 20dp top-left and top-right radius rising from bottom. Contains: Headline (Poppins 28sp Bold #0F172A), Sub-headline (Inter 15sp #475569), CTA button, Log In link.
+Language Selector
+Top-right: globe icon (24dp, #9CA3AF) in a 40x40dp transparent tap area. On tap: bottom sheet rises with language grid.
+Page Indicator Dots
+If multiple onboarding slides: 6dp dots at bottom of hero area. Active dot: 18dp pill (NEXURA Blue). Inactive: 6dp circle #374151.
+10.3  Registration Screen
+Background
+#0A0E27 for dark / #F8FAFF for light. No particle effects â€” focus mode.
+Header
+Back arrow (â† 24dp icon, #9CA3AF) + &apos;Create Account&apos; title (Poppins 22sp Bold) + progress pill (Step 1/4, top-right, pill chip with #1A56DB background).
+Form Area
+Vertically stacked inputs with 16dp gap. Each input uses floating label spec from Section 7.3. Password field has 24dp eye icon right-side (show/hide).
+Password Strength Meter
+4-segment bar below password field. Empty: all #374151. Weak: 1 segment #EF4444. Fair: 2 segments #F59E0B. Strong: 3 segments #3B82F6. Very Strong: 4 segments #22C55E.
+Social Sign-Up Buttons
+Outlined buttons (48dp height, 12dp radius) with Google / Apple logo + text. Side by side on tablet, stacked on mobile.
+Terms Checkbox
+16dp checkbox. Unchecked: border #374151. Checked: background #1A56DB, white tick. Label text clickable for terms link.
+CTA Button
+Primary button at bottom. Disabled state: muted grey. Activates immediately when all fields valid.
+10.4  Email Verification Screen
+Background
+Same as registration. Centered content vertically.
+Illustration
+Small Lottie animation: envelope with paper shooting out, folds into checkmark. 120dp size. Plays once on mount.
+OTP Input
+6 individual square input boxes (52x56dp each, 8dp gap). Border: 1dp #374151. FOCUSED box: 2dp #1A56DB border + blue glow. FILLED box: #1A56DB background, white text. Shake animation on wrong OTP.
+Resend Timer
+Grey text beneath OTP. Counts down: &apos;Resend in 58s&apos;. At 0: link becomes active (#1A56DB, underlined). Haptic on successful resend.
+Success Transition
+On valid OTP: all 6 boxes turn green (#22C55E), checkmark appears briefly, then screen transitions out with slide-up animation.
+10.5  Home Dashboard â€” Active State
+Status Bar / App Bar
+Transparent on dark bg. &apos;NEXURA&apos; logo left (28sp Poppins Bold). Notification bell (24dp) right with badge. No back button.
+Greeting Row
+Left: greeting text &apos;Good morning, [Name]! ðŸ”¥ Day 7&apos;. Right: circular avatar (40dp). Below: &apos;7-day streak â€” keep it up!&apos; in gold text.
+Score Card (featured card)
+Full-width card (gradient border). Left: score gauge ring (see Section 7.6). Right: score label, score delta (+4 this week), tier label (Developing/Employable/Ready). Card has blue glow shadow.
+Quick Action Row
+4 icon-label cards in a 2x2 grid (mobile) or 1x4 row (tablet). Each: 56x56dp icon container (rounded square, 16dp radius, #111827 bg), 24dp icon, 12sp label below. Cards: Resume, Roadmap, Practice, Interview.
+Today&apos;s Tasks Card
+White-ish card. Header: &apos;Today â€” Day 8&apos; with date. 3 task rows: each has topic icon, task name, duration chip (&apos;45 min&apos;), completion circle. Progress bar at bottom of card.
+Upcoming Milestone
+Small banner card in amber tint. Icon left, text: &apos;Mock Interview #2 â€” in 3 days&apos;. Tap to navigate.
+Bottom Nav
+Fixed, full spec from Section 7.8.
+10.6  Skill Gap Results Screen
+Background
+Standard dark bg. App bar: &apos;â† Skill Analysis&apos; back nav + &apos;Re-upload&apos; link right.
+Score Hero Section
+Large circular score gauge (140dp mobile) centred below app bar. Score number pulses in on mount. Below gauge: score label + colour-coded status pill (&apos;Developing | 62%&apos;).
+Gap Tabs
+3 tabs: &apos;Technical&apos; | &apos;Soft Skills&apos; | &apos;Certifications&apos;. Tab bar uses standard tab indicator (pill slide animation). Active tab in NEXURA Blue.
+Gap List Items
+Each gap row: left side = skill icon (24dp duotone) + skill name (Inter 15sp Bold). Right side = priority badge chip (HIGH = red, MED = amber, LOW = green) + gap severity bar (thin 4dp bar showing magnitude of gap). Tappable â€” expands to detail.
+Bar Chart Section
+Full-width grouped bar chart. Gold = required, Blue = current. Red gap fill between bars where deficit exists. Title: &apos;Skill Level Comparison&apos;. Horizontally scrollable if &gt; 6 skills.
+Strengths Section
+Below chart. Green tick list: &apos;AWS EC2 â€” matched&apos;, &apos;Python â€” matched&apos;. Light green bg card. Positive framing.
+CTA Sticky Footer
+&apos;Build My Roadmap&apos; primary button fixed at bottom above nav bar. Always visible while scrolling.
+10.7  My Roadmap Screen
+Background
+Standard dark. App bar: &apos;My Roadmap&apos; title + settings gear icon right.
+Progress Header
+Full-width thin card at top. Roadmap title (e.g., &apos;30-Day AWS Cloud Plan&apos;). Progress bar filling. &apos;Day 8 of 30 â€” 27% complete&apos; label. Estimated completion date.
+Roadmap Timeline
+Vertically scrollable list. Each week = a card with a top border in NEXURA Blue. Card header: &apos;Week 2&apos; label + week theme (e.g., &apos;IAM &amp; Security&apos;) + completion ring (small, 32dp). Collapsed by default.
+Week Card Expanded
+Tap to expand: shows daily task rows. Each day row: day number circle (filled green if complete, outlined if pending, pulsing blue if today), task name, task type icon, duration.
+Today Highlight
+Today&apos;s day circle pulses with a soft blue aura ring. Automatic scroll to today on screen mount.
+Roadmap Track Line
+Thin vertical line (2dp, gradient from blue at top to green at bottom) connecting all day circles on the left side. Completed sections of the line are fully green; upcoming sections are #374151.
+FAB â€” Start Today&apos;s Tasks
+Floating blue button (56dp circle, &apos;+&apos; becomes &apos;play&apos; icon) bottom-right. Tap â†’ navigates to today&apos;s first task.
+10.8  Daily Task Detail Screen
+Background
+Dark bg. App bar: &apos;â† Day 8&apos; back nav + task counter (&apos;Task 2 of 3&apos;) chip right.
+Task Header Card
+Card at top: task type badge (VIDEO / READING / LAB / QUIZ in coloured pill), task title (Poppins 22sp Bold), estimated time chip, topic tag.
+Content Area
+Fills remaining screen. For VIDEO: embedded video player with dark custom controls (play, seek, full-screen). For READING: scrollable text in Inter 15sp, 1.6x line height. For LAB: instruction steps in numbered list. For QUIZ: question + answer options.
+Ask AI Button
+Floating button: dark glass panel (40x40dp, 12dp radius, backdrop-blur) with glowing AI avatar icon. Bottom-left corner. On tap: AI chat panel slides up from bottom (glassmorphism panel).
+Note Button
+Paper + pen icon top-right of content area. Tapping opens a small slide-up notes drawer.
+Mark Complete Bar
+Fixed at bottom: full-width primary button &apos;Mark as Complete&apos;. Below it: optional &apos;Skip for now&apos; text link in muted grey. After marking: button turns green, checkmark animates, confetti burst.
+10.9  Code Debug Screen
+Background
+Dark bg. App bar: &apos;Debug My Code&apos; + language selector button (shows current language with small code icon).
+Language Selector
+Horizontal scrollable chip row at top of content. Pills: Python | JS | Java | C++ | SQL. Active pill: #1A56DB bg, white text. Inactive: transparent, #9CA3AF text.
+Code Editor
+Monospace font (JetBrains Mono 14sp). Line numbers column left (4dp wide, #374151 bg, #6B7280 text). Syntax highlighting: keywords #3B82F6, strings #22C55E, numbers #F59E0B, comments #6B7280. Background: #111827. Cursor: 2dp blinking line #F9FAFB.
+Problem Description Field
+Below code editor. Inter 15sp. Placeholder in user&apos;s language: &apos;à¤®à¥à¤à¥‡ à¤¯à¤¹ error à¤•à¥à¤¯à¥‹à¤‚ à¤† à¤°à¤¹à¤¾ à¤¹à¥ˆ?&apos; Floating label: &apos;Describe your problem (optional)&apos;.
+Explain Button
+Primary button at bottom. Icon: sparkle/AI icon left of text. Disabled until code entered.
+10.10  Code Debug Results Screen
+Error Banner
+Full-width card at top. Red variant: left border 6dp #EF4444, background rgba(239,68,68,0.08). Contains: error type in bold, line number badge, brief one-line summary. OR Green variant (no errors).
+Affected Code Section
+Code snippet view showing the relevant lines. Affected line highlighted: background rgba(239,68,68,0.15), left border 3dp #EF4444. Line number shown in red.
+Explanation Section
+Card with user&apos;s language explanation. &apos;What went wrong&apos; in bold. Paragraph explanation in Inter 15sp. Analogy block: slight left indent + italic style + quote-style left border in gold (#C9A84C).
+Fixed Code Section
+Side-by-side (or stacked on small screens). Left panel: original code, error line red. Right panel: corrected code, fix line green. &apos;Copy Fixed Code&apos; button top-right of right panel.
+Practice CTA
+Gold-tinted card at bottom: &apos;Master this concept â€” try a practice exercise&apos;. Arrow button to Practice screen.
+10.11  Live Interview Screen
+Background
+Deepest dark (#0A0E27). Minimal UI â€” maximum focus. No bottom navigation.
+Progress Bar
+Thin (4dp) full-width bar at very top of screen (under status bar). Fills as questions are answered. NEXURA Blue. No percentage text â€” just visual.
+AI Avatar
+Centre-top of screen. Animated orbital sphere (see Section 6.3). Speaking state when question is being read. Idle state while user formulates.
+Question Card
+Large centered card. Poppins 20sp SemiBold for question text. Card has subtle gradient border. Question number chip (Q3/10) top-right of card.
+Record Button
+Large circle (80dp diameter) at bottom centre. Idle state: dark bg + microphone icon #9CA3AF. Recording state: red bg (#EF4444) + pulsing aura ring. Tap label: &apos;Tap to Record&apos; / &apos;Tap to Stop&apos;.
+Waveform
+Above the record button during recording: animated audio waveform bars (16 bars, heights driven by mic amplitude, NEXURA Blue colour).
+Type Instead / Replay / Re-record
+Small text links below record button. Appear in sequence based on context.
+Pause Button
+Top-right. Semi-transparent circular button. On tap: overlay darkens screen, avatar enters thinking state, pause icon becomes play.
+10.12  Interview Feedback Report Screen
+Background
+Standard dark. App bar: &apos;â† Feedback Report&apos; + session date right.
+Score Hero
+Large score display: circle with score fraction (7.5/10, Poppins 48sp Bold). Below: three score pills in a row: &apos;Technical 72%&apos;, &apos;Communication 68%&apos;, &apos;Confidence 61%&apos;. Each pill has coloured left dot.
+Emotion Analysis Card
+Amber-tinted card. Header: AI avatar icon + &apos;AI Insight&apos;. Body: confidence level bar, pacing assessment, filler word count prominently shown (large number + trend arrow). Tip text in italic below.
+Per-Question Accordion
+List of all questions Q1â€“Q10. Each row: question number badge + short question excerpt + score chip. Tap to expand. Expanded state shows full transcribed answer, what was good (green rows with tick), what was missing (red rows with minus icon), and suggestion text.
+Compare Session Button
+Outlined button with chart-line icon. Only visible if 2+ sessions exist.
+Action Footer
+Two buttons: &apos;Practice Weak Areas&apos; (primary, gold-tinted) and &apos;New Interview&apos; (secondary). Fixed at bottom.
+SECTION 11  â€”  RESPONSIVE DESIGN &amp; ACCESSIBILITY
+Breakpoints, a11y rules, and inclusive design
+11.1  Breakpoints
+Mobile S â€” 320dp
+Minimum supported width. Compact layout. Font sizes at lower end of scale.
+Mobile M â€” 375dp
+Base design canvas. All mockups created at this size.
+Mobile L â€” 430dp
+Slightly more space. Some components gain padding.
+Tablet â€” 768dp
+Two-column layout activates. Sidebar nav optional. Cards in 2-column grid.
+Desktop Web â€” 1024dp+
+Full layout. Max content width 1140dp. Sidebar nav standard. 3-column card grids available.
+Large Desktop â€” 1440dp+
+Whitespace increases gracefully. No content stretches beyond 1140dp container.
+11.2  Accessibility Requirements
+Colour Contrast
+All text must meet WCAG 2.1 AA: 4.5:1 for body text, 3:1 for large text (24sp+ or 18sp bold). Tool: Colour Contrast Analyser. All swatches in this document have been verified.
+Touch Target Size
+48x48dp minimum. Smaller visual elements (icons, links) have invisible padding expanding their tap area to 48dp.
+Focus Rings
+Every interactive element must have a visible focus state (2dp ring in #3B82F6 for dark, #1A56DB for light) for keyboard/switch access users.
+Screen Reader Labels
+All icons must have contentDescription / aria-label. Decorative images must have empty alt text. Score gauge must announce: &apos;Employability score: 67 out of 100, Developing&apos;.
+Animation Opt-Out
+All non-essential animations must respect prefers-reduced-motion. When this system preference is active: fade transitions only (no slides, scales, or bounces). Score gauge fills instantly instead of animating.
+Text Scaling
+UI must remain functional and legible at 200% text size (Android large text accessibility setting). No text truncation on core labels at 200%.
+Colour-Blind Safe
+Success/error states must never rely on colour alone. Always pair colour with icon (tick/cross) and text label.
+Minimum Font Size
+11sp absolute minimum. Never use 10sp or smaller, even for metadata or captions.
+SECTION 12  â€”  DARK MODE / LIGHT MODE SWITCHING
+System detection, manual override, and transition
+12.1  Mode Detection
+Primary: Respect device/OS preference (prefers-color-scheme: dark/light on web; UIUserInterfaceStyle on iOS; Configuration.UI_MODE_NIGHT on Android).
+Secondary: In-app toggle in Profile â†’ Settings â†’ Appearance. Options: System Default | Always Dark | Always Light.
+Preference stored: locally in AsyncStorage/SharedPreferences. No account-level sync required for MVP.
+12.2  Theme Transition Animation
+Duration
+400ms
+Easing
+ease-in-out
+Method â€” Web
+CSS custom properties (variables) change values. All elements using var(--bg-primary) etc. transition together. Use: transition: background-color 400ms ease-in-out, color 400ms ease-in-out on root.
+Method â€” Mobile
+React Native: use Animated.Value interpolation or Reanimated 2 shared values. Wrap all colour values in withTiming(newValue, {duration: 400}).
+What transitions
+Backgrounds, borders, text colours, icon colours, shadow tints. Gradients cross-fade.
+What does NOT transition
+Images and illustrations (instant swap). Video backgrounds (instant). Already-running Lottie animations (continue uninterrupted, theme change reflected on next loop).
+12.3  Token Reference
+All colours in the codebase must reference design tokens â€” never hardcoded hex values. The following is the master token list:
+Token Name
+Dark Mode Value
+Light Mode Value
+--color-bg-primary
+#0A0E27 (dark)
+#F8FAFF (light)
+--color-surface-1
+#0D1B4B (dark)
+#FFFFFF (light)
+--color-surface-2
+#111827 (dark)
+#F1F5F9 (light)
+--color-surface-3
+#1F2937 (dark)
+#E2E8F0 (light)
+--color-border
+#374151 (dark)
+#E2E8F0 (light)
+--color-text-primary
+#F9FAFB (dark)
+#0F172A (light)
+--color-text-secondary
+#9CA3AF (dark)
+#475569 (light)
+--color-text-disabled
+#6B7280 (dark)
+#CBD5E1 (light)
+--color-brand-blue
+#1A56DB (both modes)
+â€”
+--color-brand-blue-hover
+#3B82F6 (both modes)
+â€”
+--color-brand-gold
+#C9A84C (both modes)
+â€”
+--color-success
+#22C55E (both modes)
+â€”
+--color-warning
+#F59E0B (both modes)
+â€”
+--color-error
+#EF4444 (both modes)
+â€”
+--color-info
+#38BDF8 (both modes)
+â€”
+--shadow-card
+rgba(0,0,0,0.25) (dark)
+rgba(0,0,0,0.06) (light)
+--shadow-button
+rgba(26,86,219,0.4) (dark)
+rgba(26,86,219,0.3) (light)
+End of NEXURA Design Document
+Every pixel, every transition, every glow effect defined â€” build exactly this.
+Divas of AI  |  NEXURA  |  AWS AI for Bharat Hackathon

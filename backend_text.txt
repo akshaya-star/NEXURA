@@ -1,0 +1,2095 @@
+﻿NEXURA
+Backend Technical Document
+Technology Stack  Â·  Architecture  Â·  Database Schema  Â·  API Design  Â·  Security
+This document is the authoritative backend reference for NEXURA. It is organised into two major sections. Section 1 catalogues every tool, library, service, and technology used in the application with full justification. Section 2 covers the complete backend architecture â€” directory structure, database schema for every table, all API endpoints, request/response shapes, inter-service communication, environment configuration, error handling, and security model.
+Ref
+Topic
+SECTION 1
+TECHNOLOGY STACK
+1.1
+Frontend Technologies
+1.2
+Backend &amp; API Layer
+1.3
+AI &amp; Machine Learning Stack
+1.4
+Database &amp; Storage
+1.5
+Infrastructure &amp; AWS Services
+1.6
+Authentication &amp; Security Libraries
+1.7
+DevOps, Monitoring &amp; Logging
+1.8
+Third-Party Integrations
+SECTION 2
+BACKEND ARCHITECTURE
+2.1
+High-Level Architecture Overview
+2.2
+Backend Directory Structure
+2.3
+Database Schema â€” All Tables
+2.4
+Full API Endpoint Reference
+2.5
+Request &amp; Response Payloads
+2.6
+Inter-Service Communication
+2.7
+Authentication Flow
+2.8
+AI Pipeline: How Data Flows
+2.9
+File Upload &amp; Processing Pipeline
+2.10
+Error Handling Strategy
+2.11
+Environment Variables &amp; Secrets
+2.12
+Security Model
+2.13
+Scalability &amp; Performance
+SECTION 1  â€”  TECHNOLOGY STACK
+Every tool, library, and service used in NEXURA â€” with justification
+The following sections catalogue every technology decision made for NEXURA. For each tool, the version, its specific role in the application, the corresponding AWS or cloud service, and the rationale for choosing it over alternatives are all specified.
+1.1  Frontend Technologies
+NEXURA&apos;s frontend is a server-side-rendered React application built with Next.js, styled with Tailwind CSS, and deployed as static assets via AWS CloudFront.
+Category
+Tool &amp; Version
+Purpose in NEXURA
+AWS / Cloud Service
+Why Chosen
+Framework
+Next.js 14 (App Router)
+Core frontend framework for web app. SSR for SEO, CSR for dynamic screens.
+AWS CloudFront (static hosting)
+App Router offers granular SSR/CSR per-route. Best SEO and performance for Indian 4G users.
+UI Library
+React 18
+Component rendering, state management, hooks.
+â€”
+Industry standard. Large ecosystem. Works seamlessly with Next.js.
+Styling
+Tailwind CSS 3.4
+Utility-first CSS. All component styles, responsive layout, dark/light mode.
+â€”
+No CSS file bloat. JIT compiler keeps bundle tiny. Fast to build and iterate.
+Component Base
+shadcn/ui
+Pre-built accessible components (modals, dropdowns, sheets, accordions).
+â€”
+Built on Radix UI primitives. Fully accessible. Copy-paste into project, no runtime dependency.
+Animation
+Framer Motion 11
+Page transitions, card hover effects, score gauge fill, list stagger anims.
+â€”
+The gold standard for React animation. Declarative, physics-based, excellent performance.
+Charts
+Recharts 2
+Skill gap bar chart, Employability Index line chart, score breakdown donut.
+â€”
+React-native charting library. Responsive, accessible, lightweight.
+Icons
+Phosphor Icons
+All UI icons â€” navigation, status, feature icons. Duotone and outline variants.
+â€”
+Consistent weight system, 1000+ icons, MIT licensed, tree-shakeable.
+HTTP Client
+Axios 1.6
+All REST API calls from frontend to backend (API Gateway endpoints).
+â€”
+Interceptors for auth token injection, request/response transformation, unified error handling.
+State Mgmt
+Zustand 4
+Global client state: user profile, auth token, theme, active roadmap, session data.
+â€”
+Minimal boilerplate, no provider wrapping, 0.8kb bundle. Perfect for this app&apos;s complexity level.
+Forms
+React Hook Form + Zod
+All form handling (registration, profile, JD paste). Zod for schema validation.
+â€”
+Zero re-renders on change, built-in validation, Zod gives end-to-end type safety from form to API.
+Mobile
+React Native 0.73 (Expo)
+Native iOS and Android app. Shares business logic with web.
+â€”
+Expo managed workflow simplifies build/deploy. Shares API layer and validation schemas with web.
+Mobile Anim
+Reanimated 3
+All mobile animations. Score gauge, button press, tab indicator spring.
+â€”
+Runs on the JS thread off main thread. 60fps on mid-range Android. Worklet-based architecture.
+Lottie
+lottie-react-native / lottie-web
+Confetti bursts, AI avatar, streak animations, loading sequences.
+â€”
+Designer-produced JSON animations. Tiny payload, smooth 60fps, cross-platform identical.
+Font Loading
+next/font (web) / Expo Google Fonts (mobile)
+Inter, Poppins, JetBrains Mono typefaces.
+CloudFront CDN
+Self-hosted fonts via Next.js eliminates FOUT and external DNS lookups.
+Internationalisation
+next-intl (web) / i18next (mobile)
+Full multilingual support: 7 Indian languages.
+â€”
+Namespace-based translation files. Lazy-loaded per language. Pluralisation support for Indic numerals.
+1.2  Backend &amp; API Layer
+The backend is fully serverless. All compute runs as AWS Lambda functions exposed through Amazon API Gateway. Python with FastAPI provides the API framework. No servers to manage, no idle costs.
+Category
+Tool &amp; Version
+Purpose in NEXURA
+AWS / Cloud Service
+Why Chosen
+API Framework
+Python 3.11 + FastAPI 0.110
+All REST API routes, request validation, response serialisation.
+AWS Lambda
+FastAPI on Lambda via Mangum adapter. Auto-generates OpenAPI docs. Pydantic models validate all I/O.
+ASGI Adapter
+Mangum 0.17
+Wraps FastAPI app for AWS Lambda + API Gateway compatibility.
+AWS Lambda
+Bridges ASGI protocol to Lambda event format. Handles proxy integrations transparently.
+Request Validation
+Pydantic v2
+Validates all incoming request bodies and outgoing responses with type annotations.
+â€”
+v2 is 5-17x faster than v1. Automatic JSON serialisation. Self-documenting models.
+API Gateway
+Amazon API Gateway (HTTP API)
+Routes all HTTP requests to correct Lambda functions. Rate limiting, CORS, auth.
+AWS API Gateway
+HTTP API is 71% cheaper than REST API, lower latency. Native JWT authoriser integration.
+Lambda Runtime
+AWS Lambda (Python 3.11)
+Serverless compute for every backend function. Auto-scales to demand.
+AWS Lambda
+Pay per 1ms of execution. Auto-scales to 1000+ concurrent. No server provisioning.
+Task Queue
+Amazon SQS (Standard Queue)
+Async tasks: resume parsing, AI analysis, email sends. Decouples API from heavy processing.
+AWS SQS
+Managed queue, at-least-once delivery, dead-letter queue for failures. Free tier: 1M requests/month.
+Background Jobs
+AWS Lambda + SQS triggers
+Consumes SQS messages for async AI processing tasks.
+AWS Lambda + SQS
+Event-driven execution. Lambda polls SQS automatically. No worker servers needed.
+Caching
+Amazon ElastiCache (Redis 7)
+Caches: user sessions, roadmap content, JD embeddings, rate-limit counters.
+AWS ElastiCache
+Sub-millisecond read latency. Reduces DynamoDB reads by ~70%. Cluster mode for HA.
+WebSockets
+API Gateway WebSocket API
+Real-time: interview transcription streaming, roadmap progress updates, AI typing.
+AWS API Gateway (WS)
+Native WebSocket support in API Gateway. Lambda handles connect/disconnect/message events.
+Email
+Amazon SES
+Transactional emails: OTP verification, welcome email, weekly progress summary.
+Amazon SES
+0.10 USD per 1000 emails. 99.9% deliverability. DKIM/SPF configured.
+Push Notifications
+Amazon SNS + FCM/APNs
+Mobile push notifications: daily reminders, streak alerts, score updates.
+Amazon SNS
+SNS as hub: single publish, fans out to FCM (Android) and APNs (iOS) simultaneously.
+1.3  AI &amp; Machine Learning Stack
+NEXURA&apos;s AI capabilities are powered by Amazon Bedrock for LLM inference, combined with a custom Python NLP pipeline for document parsing and a vector search layer for semantic skill matching.
+Category
+Tool &amp; Version
+Purpose in NEXURA
+AWS / Cloud Service
+Why Chosen
+LLM Provider
+Amazon Bedrock (Claude claude-sonnet-4-6)
+Primary LLM for: skill gap analysis, roadmap generation, interview Q generation, answer evaluation, code debug explanation.
+Amazon Bedrock
+Fully managed. No model hosting. Native IAM integration. Low latency from Mumbai region. On-demand pricing.
+LLM Fallback
+Amazon Bedrock (Claude Haiku 4.5)
+Lower-cost model for: simple code explanations, MCQ generation, short feedback summaries.
+Amazon Bedrock
+10x cheaper than Sonnet for simpler tasks. Routes automatically via prompt complexity classifier.
+Embeddings
+Amazon Bedrock Titan Embeddings v2
+Converts resume skills and JD requirements into 1024-dim vectors for semantic matching.
+Amazon Bedrock
+Native Bedrock embedding API. No separate embedding service. Same auth/billing.
+Vector Store
+Amazon OpenSearch Serverless (k-NN)
+Stores and queries skill embeddings. Finds semantically similar skills across different phrasings.
+AWS OpenSearch Serverless
+k-NN plugin enables approximate nearest neighbour search. Serverless mode scales to zero. Native AWS auth.
+Document Parsing
+PyMuPDF (fitz) 1.23
+Extracts text from uploaded PDF resumes and job descriptions.
+Lambda Layer
+Fastest PDF parser in Python. Handles scanned PDFs via fallback. 10x faster than PyPDF2.
+DOCX Parsing
+python-docx 1.1
+Extracts text from DOCX resume/JD uploads.
+Lambda Layer
+Native Python DOCX parser. Preserves formatting structure for section-aware extraction.
+NLP Pipeline
+spaCy 3.7 (en_core_web_sm)
+Named entity recognition, skill extraction, sentence tokenisation from resume text.
+Lambda Layer
+Industrial-grade NLP. en_core_web_sm is 12MB â€” small enough for Lambda layer. Pre-trained for tech entities.
+Speech-to-Text
+Amazon Transcribe
+Converts interview voice recordings (MP3/WebM) to text transcripts in real time.
+Amazon Transcribe
+Streaming transcription with 300ms latency. Supports Hindi + English. Automatic punctuation. Custom vocabulary.
+Emotion Analysis
+Amazon Rekognition (audio) + custom model
+Analyses voice recordings for confidence, pacing, filler words, emotional tone.
+Amazon Rekognition
+Audio feature extraction via Rekognition + lightweight PyTorch classifier in Lambda for confidence scoring.
+Language Detection
+Amazon Comprehend
+Auto-detects language of user input for routing to correct translation pipeline.
+Amazon Comprehend
+Detects 100 languages. Used to validate that user-submitted content matches selected language.
+Translation
+Amazon Translate
+Translates AI responses into the user&apos;s preferred language (Hindi + 6 regional).
+Amazon Translate
+Neural MT. Handles Indic scripts. Batch and real-time modes. Integrates with Comprehend output.
+Prompt Management
+LangChain 0.2
+Manages prompt templates, chains, and context window for multi-step AI workflows.
+â€”
+Prompt versioning, chain composition, output parsers. Keeps AI logic modular and testable.
+1.4  Database &amp; Storage
+NEXURA uses a polyglot persistence strategy: DynamoDB for all user/application data, S3 for file storage, OpenSearch for vector search, and ElastiCache Redis for caching.
+Category
+Tool &amp; Version
+Purpose in NEXURA
+AWS / Cloud Service
+Why Chosen
+Primary DB
+Amazon DynamoDB
+Stores: user profiles, roadmaps, learning progress, interview sessions, skill gaps, practice records.
+Amazon DynamoDB
+Serverless, auto-scales, single-digit ms reads. Pay-per-request mode â€” zero cost when idle. Global tables for multi-region.
+Object Storage
+Amazon S3
+Stores: uploaded resumes, JD files, interview audio recordings, Lottie animation assets, translation cache files.
+Amazon S3
+Infinite storage. Lifecycle policies auto-delete temp files after 30 days. Pre-signed URLs for secure direct uploads.
+Vector DB
+Amazon OpenSearch Serverless
+Stores skill/JD embeddings for semantic search. Powers the Skill Gap Analyzer&apos;s semantic matching.
+AWS OpenSearch Serverless
+Serverless scales to zero. k-NN search for ANN queries. Native IAM auth. No cluster management.
+Cache
+Amazon ElastiCache for Redis 7
+Caches: JWT session tokens, user profiles (TTL 15min), roadmap daily tasks, LLM response cache.
+AWS ElastiCache
+In-memory, sub-ms reads. Reduces DynamoDB hot-partition reads. Rate limiting via INCR/EXPIRE commands.
+Search Index
+DynamoDB + OpenSearch
+DynamoDB Streams feeds OpenSearch for full-text search on roadmap content and user notes.
+DynamoDB Streams + Lambda
+DynamoDB Streams event triggers Lambda which indexes document into OpenSearch within 500ms.
+Temp Storage
+Lambda /tmp (512MB)
+Temporary storage for PDF processing within Lambda execution context.
+AWS Lambda
+In-Lambda temp storage. Cleared after each invocation. Used for PyMuPDF PDF parse operations.
+1.5  Infrastructure &amp; AWS Services
+Category
+Tool &amp; Version
+Purpose in NEXURA
+AWS / Cloud Service
+Why Chosen
+CDN
+Amazon CloudFront
+Serves all frontend static assets (JS, CSS, images, Lottie JSON) globally.
+Amazon CloudFront
+Mumbai + Singapore edge nodes cover India with &lt; 30ms latency. Free 1TB/month transfer.
+DNS
+Amazon Route 53
+DNS management for nexura.ai domain. Health checks. Latency-based routing.
+Amazon Route 53
+Native AWS integration. Failover routing. $0.50/hosted zone.
+Certificates
+AWS Certificate Manager (ACM)
+SSL/TLS certificates for nexura.ai and api.nexura.ai.
+AWS ACM
+Free. Auto-renews. Integrates with CloudFront and API Gateway.
+IaC
+AWS CDK (TypeScript)
+Infrastructure as Code: defines all Lambda, API GW, DynamoDB, S3, OpenSearch resources.
+AWS CDK
+Type-safe IaC. Generates CloudFormation. Full IDE support. Easier than raw CFN templates.
+CI/CD
+GitHub Actions
+Runs tests, lints, builds Next.js, deploys CDK stack, publishes Lambda layers.
+AWS CodeDeploy (optional)
+Pre-built GitHub Actions for AWS. Deploys on every merge to main. Environment-specific deployments.
+Container Registry
+Amazon ECR
+Stores Docker images for Lambda functions that exceed the 50MB zip limit (spaCy, PyMuPDF).
+Amazon ECR
+Private registry, native Lambda integration, image scanning. Free 500MB/month.
+Secrets
+AWS Secrets Manager
+Stores: Bedrock API config, DynamoDB table names, JWT secret, SES credentials.
+AWS Secrets Manager
+Automatic rotation, fine-grained IAM access, encrypted at rest with KMS.
+Parameter Store
+AWS Systems Manager Parameter Store
+Stores non-sensitive config: feature flags, model IDs, rate limit thresholds.
+AWS SSM
+Free for standard params. Hierarchical naming (/ nexura / prod / feature_flags).
+WAF
+AWS WAF
+Web Application Firewall in front of API Gateway. Blocks SQLi, XSS, rate abuse.
+AWS WAF
+Managed rule groups: AWS Core Rule Set + known bad inputs. IP rate limiting per client.
+1.6  Authentication &amp; Security Libraries
+Category
+Tool &amp; Version
+Purpose in NEXURA
+AWS / Cloud Service
+Why Chosen
+Auth Framework
+python-jose 3.3 (JWT)
+Creates and validates JWT access tokens and refresh tokens.
+â€”
+RFC 7519 compliant. RS256 signing (asymmetric keys). Works within Lambda cold-start budget.
+Password Hashing
+passlib 1.7 + bcrypt
+Hashes user passwords with bcrypt rounds=12 before storage.
+â€”
+Industry standard. bcrypt is brute-force resistant. passlib abstracts algorithm selection.
+OAuth2
+Google OAuth2 (authlib 1.3)
+Social login via Google account. Exchanges Google ID token for NEXURA JWT.
+â€”
+Authlib handles PKCE, token exchange, and ID token verification cleanly.
+OTP
+pyotp 2.9
+Generates time-based 6-digit OTP codes for email verification.
+â€”
+RFC 6238 TOTP. Integrates with SES for delivery. 10-minute window.
+API Gateway Auth
+JWT Authorizer (API GW native)
+Validates JWT on every incoming request before Lambda invocation.
+API Gateway JWT Authorizer
+Zero Lambda cold-starts for auth. API GW validates and rejects invalid tokens before Lambda runs.
+Rate Limiting
+Redis INCR + Sliding Window
+Per-user and per-IP rate limiting on all API endpoints.
+ElastiCache Redis
+Sliding window counter in Redis. Checked in API Gateway authoriser Lambda before processing.
+Input Sanitisation
+bleach 6.1 + Pydantic
+Sanitises all user text input (JD, notes, problem descriptions) to prevent injection.
+â€”
+bleach strips HTML/JS. Pydantic enforces type and length constraints. Two-layer defence.
+Encryption
+AWS KMS
+Encrypts S3 files (resumes, audio recordings) at rest. Encrypts DynamoDB items with sensitive PII.
+AWS KMS
+Managed key rotation. Fine-grained key policies. Native S3 + DynamoDB integration.
+1.7  DevOps, Monitoring &amp; Logging
+Category
+Tool &amp; Version
+Purpose in NEXURA
+AWS / Cloud Service
+Why Chosen
+Logging
+AWS CloudWatch Logs
+Captures all Lambda function logs, API Gateway access logs, error traces.
+AWS CloudWatch
+Structured JSON logging from all Lambda functions. Log groups per function. 90-day retention.
+Metrics
+AWS CloudWatch Metrics + Dashboards
+Tracks: API latency, Lambda duration, DynamoDB read/write units, error rates.
+AWS CloudWatch
+Custom metrics via CloudWatch SDK. Dashboards for real-time ops visibility.
+Alerting
+CloudWatch Alarms + SNS
+Alerts on: Lambda error rate &gt; 1%, API p99 latency &gt; 3s, DynamoDB throttling.
+CloudWatch + SNS
+Alarm â†’ SNS topic â†’ email/Slack webhook. PagerDuty optional for production.
+Tracing
+AWS X-Ray
+End-to-end request tracing across Lambda, DynamoDB, Bedrock API calls.
+AWS X-Ray
+Identifies bottlenecks in the AI pipeline. Trace ID passed through all service calls.
+APM Dashboard
+Amazon Managed Grafana
+Visual dashboards for business metrics: DAU, roadmap completion rate, interview scores.
+Managed Grafana
+Connects to CloudWatch and OpenSearch. Pre-built AWS Lambda + API GW dashboard templates.
+Error Tracking
+Sentry (Python + JS SDKs)
+Captures unhandled exceptions with full stack trace, request context, user ID.
+â€”
+Real-time error alerts. Source map support for minified Next.js. Grouping deduplicates repeated errors.
+Testing
+pytest 8.1 (backend) + Vitest (frontend)
+Unit tests for Lambda handlers, integration tests for API endpoints, component tests for React.
+â€”
+pytest with moto library mocks DynamoDB + S3 + SQS locally. Vitest for sub-100ms test runs.
+API Docs
+FastAPI auto-generated OpenAPI 3.1
+Swagger UI at /docs. ReDoc at /redoc. Auto-updated on every deployment.
+â€”
+FastAPI generates OpenAPI spec from Pydantic models. Zero maintenance. Always up to date.
+Dependency Management
+Poetry (Python) + pnpm (JS)
+Lockfile-based dependency management for deterministic builds.
+â€”
+Poetry resolves dependency conflicts, creates Lambda-compatible packages. pnpm is 2x faster than npm.
+1.8  Third-Party Integrations
+Category
+Tool &amp; Version
+Purpose in NEXURA
+AWS / Cloud Service
+Why Chosen
+Payment (future)
+Razorpay SDK
+For premium plan subscription payments. Not in MVP but architected for plug-in.
+â€”
+India&apos;s leading payment gateway. UPI, cards, net banking. Webhook-based subscription events.
+Analytics
+Amazon Pinpoint
+User analytics: session tracking, feature funnel, A/B test tracking.
+Amazon Pinpoint
+Deep AWS integration. Event streaming to S3 for analysis. GDPR-friendly. No third-party data sharing.
+Internationalisation CDN
+Google Fonts (self-hosted via Next.js)
+Hosts Inter, Poppins, JetBrains Mono fonts.
+CloudFront (self-hosted)
+next/font self-hosts all Google Fonts at build time. Eliminates external DNS lookup and FOUT.
+Resume Builder (optional)
+react-pdf / pdfmake
+Generates PDF resume from in-app resume builder form.
+S3 (output storage)
+Client-side PDF generation keeps server load zero. Generated PDF uploaded directly to S3 via pre-signed URL.
+Spell Check
+LanguageTool API
+Spellcheck for user-typed answers during interview and notes.
+â€”
+Open source, self-hostable on EC2 if needed. REST API. Supports English + Indic language basic checking.
+SECTION 2  â€”  BACKEND ARCHITECTURE
+Structure, database schema, API design, communication, and security
+2.1  High-Level Architecture Overview
+NEXURA follows a serverless, event-driven microservices architecture. All compute is AWS Lambda. There is no persistent application server. API Gateway handles all HTTP routing. Services communicate asynchronously via SQS or synchronously via direct Lambda invocations.
+Layer
+Components
+Communication Pattern
+Client Layer
+Next.js Web App, React Native Mobile App
+HTTPS REST calls to API Gateway. WebSocket connection for real-time features.
+Edge Layer
+Amazon CloudFront, AWS WAF
+Static asset delivery, DDoS protection, rate limit enforcement.
+API Layer
+Amazon API Gateway (HTTP API + WebSocket API)
+Routes requests to Lambda handlers. JWT authoriser validates tokens.
+Compute Layer
+AWS Lambda (Python 3.11, containerised)
+One Lambda function per domain (auth, user, analysis, roadmap, interview, practice, score).
+AI Layer
+Amazon Bedrock, Amazon Transcribe, Amazon Translate, Comprehend
+Lambda invokes Bedrock synchronously for fast responses; async via SQS for batch.
+Data Layer
+DynamoDB, S3, OpenSearch Serverless, ElastiCache Redis
+Lambda functions read/write data. Redis caches hot data.
+Async Layer
+Amazon SQS, Lambda Event Sources
+Heavy AI tasks (resume analysis, roadmap generation) dispatched to SQS, processed async.
+Observability Layer
+CloudWatch, X-Ray, Sentry, Managed Grafana
+All Lambda functions emit structured logs and X-Ray traces.
+Security Layer
+AWS KMS, Secrets Manager, IAM Roles, WAF
+Data encrypted at rest and in transit. Least-privilege IAM per Lambda.
+Deployment Model:  
+Every Lambda function is packaged as a Docker container image stored in Amazon ECR. This removes the 50MB zip size limit (critical for spaCy + PyMuPDF) and gives fully reproducible builds.
+2.2  Backend Directory Structure
+The backend is a Python monorepo. Each domain has its own Lambda handler. Shared utilities (DB clients, JWT, logging) are in a shared package deployed as a Lambda Layer.
+Repository Layout:  
+nexura-backend/ is the root. Each folder under src/handlers/ maps to exactly one Lambda function. The shared/ folder is packaged as a Lambda Layer and available to all functions.
+nexura-backend/
+Root of the backend monorepo (Poetry project)
+src/
+All application source code
+src/handlers/auth/
+Lambda: register, login, verify-otp, refresh-token, logout
+src/handlers/user/
+Lambda: get-profile, update-profile, delete-account
+src/handlers/documents/
+Lambda: upload-resume, upload-jd, list-documents, delete-document
+src/handlers/analysis/
+Lambda: trigger-analysis, get-analysis-result, get-skill-gaps
+src/handlers/roadmap/
+Lambda: generate-roadmap, get-roadmap, update-roadmap, complete-task
+src/handlers/practice/
+Lambda: get-exercises, submit-answer, get-practice-history
+src/handlers/debug/
+Lambda: submit-code, get-debug-result
+src/handlers/interview/
+Lambda: setup-interview, start-session, submit-answer, get-feedback
+src/handlers/score/
+Lambda: get-employability-score, get-score-history
+src/handlers/notifications/
+Lambda: register-device, update-preferences, send-notification
+src/handlers/websocket/
+Lambda: ws-connect, ws-disconnect, ws-transcription-stream
+src/shared/
+Lambda Layer: shared across all handlers
+src/shared/db.py
+DynamoDB client factory, table references, common query helpers
+src/shared/auth.py
+JWT create/verify, OAuth2 helpers, token blacklist check
+src/shared/s3.py
+S3 pre-signed URL generator, file upload/download helpers
+src/shared/ai.py
+Bedrock client factory, prompt builder, LangChain chain loaders
+src/shared/redis_client.py
+ElastiCache Redis connection pool, cache get/set/invalidate helpers
+src/shared/logger.py
+Structured JSON logger (writes to CloudWatch). X-Ray segment helpers.
+src/shared/exceptions.py
+Custom exception classes (AuthError, ValidationError, AIError, NotFoundError)
+src/shared/models.py
+Pydantic v2 models for all request/response schemas, shared across handlers
+src/workers/
+SQS consumer workers (run as separate Lambda functions)
+src/workers/analysis_worker.py
+Consumes analysis queue: runs NLP, Bedrock skill gap, generates embeddings
+src/workers/roadmap_worker.py
+Consumes roadmap queue: calls Bedrock to generate 30/60-day plan
+src/workers/transcript_worker.py
+Consumes audio queue: calls Transcribe, emotion analysis, Bedrock evaluation
+tests/
+pytest unit + integration tests mirroring src/ structure
+infra/
+AWS CDK TypeScript stack definitions
+infra/stacks/
+Lambda, API GW, DynamoDB, S3, OpenSearch, SQS CDK constructs
+Dockerfile
+Multi-stage Docker image for Lambda container packaging
+pyproject.toml
+Poetry dependency manifest and build config
+2.3  Database Schema â€” All Tables
+NEXURA uses Amazon DynamoDB with a single-table design where possible and separate tables for distinct domains. All tables use PAY_PER_REQUEST billing. All tables are encrypted with AWS KMS. Point-in-time recovery (PITR) is enabled on all tables.
+DynamoDB Key Design:  
+Partition key (PK) and sort key (SK) are used for all access patterns. Global Secondary Indexes (GSI) are defined per table. Items include a type attribute to distinguish entity types within shared tables.
+Table: nexura_users
+TABLE:  
+nexura_users
+Field Name
+Data Type
+Required
+Default / Index
+Description
+user_id
+String (UUID v4)
+YES
+PK â€” partition key
+Unique user identifier. Generated server-side at registration.
+email
+String
+YES
+GSI: email-index (PK)
+User email address. Lowercase normalised. Used for login lookup.
+full_name
+String
+YES
+â€”
+User&apos;s full name.
+password_hash
+String
+YES
+â€”
+bcrypt hash of password (rounds=12). Never returned in API responses.
+auth_provider
+String
+YES
+&apos;email&apos; | &apos;google&apos;
+Authentication method used at registration.
+email_verified
+Boolean
+YES
+false
+Set to true after OTP verification.
+language_preference
+String
+YES
+&apos;en&apos;
+ISO 639-1 code: en, hi, ta, te, kn, bn, mr.
+career_goals
+List&lt;String&gt;
+YES
+[]
+List of career track names selected during onboarding.
+college_name
+String
+NO
+null
+Name of user&apos;s college/university.
+degree
+String
+NO
+null
+Degree type (B.Tech, BCA, etc.).
+year_of_study
+String
+NO
+null
+1st / 2nd / 3rd / Final / Graduate.
+city
+String
+NO
+null
+User&apos;s city.
+state
+String
+NO
+null
+User&apos;s Indian state.
+avatar_url
+String
+NO
+null
+S3 URL of profile photo. Optional.
+notification_prefs
+Map
+YES
+All enabled
+Nested: {daily_reminder: bool, milestone: bool, score_update: bool, reminder_time: &apos;08:00&apos;}.
+fcm_token
+String
+NO
+null
+Firebase Cloud Messaging token for Android push.
+apns_token
+String
+NO
+null
+APNs device token for iOS push.
+streak_count
+Number
+YES
+0
+Current daily streak count.
+streak_last_date
+String
+NO
+null
+ISO date of last activity that counted toward streak.
+xp_total
+Number
+YES
+0
+Total XP earned across all activities.
+created_at
+String (ISO 8601)
+YES
+server timestamp
+Account creation datetime.
+updated_at
+String (ISO 8601)
+YES
+server timestamp
+Last profile update datetime.
+Table: nexura_documents
+TABLE:  
+nexura_documents
+Field Name
+Data Type
+Required
+Default / Index
+Description
+document_id
+String (UUID v4)
+YES
+PK â€” partition key
+Unique document identifier.
+user_id
+String
+YES
+GSI: user-docs-index (PK), SK: uploaded_at
+Owner user ID. Used to list all documents for a user.
+document_type
+String
+YES
+&apos;resume&apos; | &apos;jd&apos;
+Whether this is a resume or job description.
+file_name
+String
+YES
+â€”
+Original filename uploaded by user.
+s3_key
+String
+YES
+â€”
+S3 object key for the stored file (e.g., users/uid/docs/doc_id.pdf).
+file_size_bytes
+Number
+YES
+â€”
+File size in bytes. Used for display and quota tracking.
+mime_type
+String
+YES
+â€”
+MIME type: application/pdf or application/vnd.openxmlformats-officedocument.
+parsed_text
+String
+YES
+â€”
+Full extracted text from document after NLP parsing. Stored for re-analysis.
+is_current
+Boolean
+YES
+true
+Whether this is the user&apos;s active resume or JD. Only one per type can be true.
+uploaded_at
+String (ISO 8601)
+YES
+server timestamp
+Upload timestamp.
+parsed_at
+String (ISO 8601)
+NO
+null
+Timestamp when NLP parsing completed.
+parse_status
+String
+YES
+&apos;pending&apos;
+&apos;pending&apos; | &apos;processing&apos; | &apos;complete&apos; | &apos;failed&apos;.
+Table: nexura_analyses
+TABLE:  
+nexura_analyses
+Field Name
+Data Type
+Required
+Default / Index
+Description
+analysis_id
+String (UUID v4)
+YES
+PK â€” partition key
+Unique analysis identifier.
+user_id
+String
+YES
+GSI: user-analyses-index (PK), SK: created_at
+Owner. Allows listing all analyses for a user.
+resume_document_id
+String
+YES
+â€”
+FK to nexura_documents. The resume used.
+jd_document_id
+String
+YES
+â€”
+FK to nexura_documents. The JD used.
+readiness_score
+Number (0-100)
+YES
+0
+Overall Career Readiness Score percentage.
+technical_gaps
+List&lt;Map&gt;
+YES
+[]
+Each item: {skill_name, severity (&apos;high&apos;|&apos;medium&apos;|&apos;low&apos;), required_level, current_level, learning_hours}.
+soft_skill_gaps
+List&lt;Map&gt;
+YES
+[]
+Each item: {skill_name, severity, description}.
+certification_gaps
+List&lt;String&gt;
+YES
+[]
+List of missing certifications.
+matched_skills
+List&lt;Map&gt;
+YES
+[]
+Each item: {skill_name, confidence_score}.
+resume_embedding_id
+String
+NO
+null
+ID of vector stored in OpenSearch for this resume.
+jd_embedding_id
+String
+NO
+null
+ID of vector stored in OpenSearch for this JD.
+status
+String
+YES
+&apos;queued&apos;
+&apos;queued&apos; | &apos;processing&apos; | &apos;complete&apos; | &apos;failed&apos;.
+error_message
+String
+NO
+null
+Error detail if status is &apos;failed&apos;.
+created_at
+String (ISO 8601)
+YES
+server timestamp
+When analysis was triggered.
+completed_at
+String (ISO 8601)
+NO
+null
+When AI analysis completed.
+bedrock_model_used
+String
+YES
+â€”
+Bedrock model ID used (claude-sonnet-4-6 or haiku-4.5).
+prompt_tokens
+Number
+NO
+0
+Input tokens consumed (for cost tracking).
+completion_tokens
+Number
+NO
+0
+Output tokens consumed.
+Table: nexura_roadmaps
+TABLE:  
+nexura_roadmaps
+Field Name
+Data Type
+Required
+Default / Index
+Description
+roadmap_id
+String (UUID v4)
+YES
+PK â€” partition key
+Unique roadmap ID.
+user_id
+String
+YES
+GSI: user-roadmaps-index (PK)
+Owner of this roadmap.
+analysis_id
+String
+YES
+â€”
+FK to nexura_analyses. The analysis this roadmap is based on.
+career_goal
+String
+YES
+â€”
+Target career track (e.g., &apos;AWS Cloud Engineer&apos;).
+duration_days
+Number
+YES
+30
+30 or 60 days.
+daily_commitment_minutes
+Number
+YES
+60
+Minutes per day user committed to.
+learning_style
+String
+YES
+&apos;mix&apos;
+&apos;video&apos; | &apos;reading&apos; | &apos;hands-on&apos; | &apos;mix&apos;.
+total_tasks
+Number
+YES
+â€”
+Total tasks in the roadmap.
+completed_tasks
+Number
+YES
+0
+Running count of completed tasks.
+is_active
+Boolean
+YES
+true
+Whether this is the user&apos;s current roadmap.
+status
+String
+YES
+&apos;active&apos;
+&apos;active&apos; | &apos;completed&apos; | &apos;archived&apos;.
+start_date
+String (ISO 8601)
+YES
+â€”
+Roadmap start date.
+target_end_date
+String (ISO 8601)
+YES
+â€”
+Calculated end date (start + duration).
+completed_date
+String (ISO 8601)
+NO
+null
+Date user completed all tasks.
+generated_at
+String (ISO 8601)
+YES
+â€”
+When the roadmap was AI-generated.
+Table: nexura_roadmap_tasks
+TABLE:  
+nexura_roadmap_tasks
+Field Name
+Data Type
+Required
+Default / Index
+Description
+task_id
+String (UUID v4)
+YES
+PK â€” partition key
+Unique task ID.
+roadmap_id
+String
+YES
+GSI: roadmap-tasks-index (PK), SK: day_number#task_order
+FK to roadmap. Allows fetching all tasks for a roadmap efficiently.
+user_id
+String
+YES
+GSI: user-tasks-index (PK), SK: scheduled_date
+Allows fetching today&apos;s tasks for a user directly.
+day_number
+Number
+YES
+â€”
+Which day of the plan this task belongs to (1â€“30 or 1â€“60).
+week_number
+Number
+YES
+â€”
+Calculated from day_number.
+task_order
+Number
+YES
+â€”
+Order within the day (1, 2, 3...).
+title
+String
+YES
+â€”
+Task title (e.g., &apos;AWS S3 Core Concepts&apos;).
+task_type
+String
+YES
+â€”
+&apos;video&apos; | &apos;reading&apos; | &apos;hands-on&apos; | &apos;quiz&apos; | &apos;project&apos;.
+topic
+String
+YES
+â€”
+Skill/topic this task addresses (e.g., &apos;AWS S3&apos;).
+content_url
+String
+NO
+null
+URL to video or article. Null for AI-generated content.
+content_body
+String
+NO
+null
+Inline content for reading tasks (AI-generated, stored in language of user).
+estimated_minutes
+Number
+YES
+â€”
+Estimated completion time in minutes.
+is_completed
+Boolean
+YES
+false
+Whether the user has marked this task done.
+completed_at
+String (ISO 8601)
+NO
+null
+Timestamp of completion.
+xp_reward
+Number
+YES
+10
+XP awarded on completion.
+scheduled_date
+String (ISO date)
+YES
+â€”
+The calendar date this task is scheduled for.
+is_adaptive_replacement
+Boolean
+YES
+false
+True if this task was swapped in by the adaptive engine.
+notes
+String
+NO
+null
+User&apos;s personal note on this task.
+Table: nexura_practice_sessions
+TABLE:  
+nexura_practice_sessions
+Field Name
+Data Type
+Required
+Default / Index
+Description
+session_id
+String (UUID v4)
+YES
+PK â€” partition key
+Unique practice session.
+user_id
+String
+YES
+GSI: user-practice-index (PK), SK: started_at
+Owner.
+topic
+String
+YES
+â€”
+Topic practiced (e.g., &apos;AWS Lambda&apos;).
+task_id
+String
+NO
+null
+FK to roadmap task that triggered this practice, if any.
+exercise_type
+String
+YES
+â€”
+&apos;mcq&apos; | &apos;code_challenge&apos; | &apos;fill_blank&apos; | &apos;drag_match&apos;.
+total_questions
+Number
+YES
+â€”
+Number of questions in session.
+correct_answers
+Number
+YES
+0
+Running correct count.
+score_percent
+Number
+NO
+null
+Final score as percentage. Set on session complete.
+xp_earned
+Number
+YES
+0
+XP earned in this session.
+answers
+List&lt;Map&gt;
+YES
+[]
+Each item: {question_id, user_answer, correct_answer, is_correct, time_taken_seconds}.
+started_at
+String (ISO 8601)
+YES
+â€”
+Session start timestamp.
+completed_at
+String (ISO 8601)
+NO
+null
+Session end timestamp. Null if in-progress.
+status
+String
+YES
+&apos;in_progress&apos;
+&apos;in_progress&apos; | &apos;completed&apos; | &apos;abandoned&apos;.
+Table: nexura_interview_sessions
+TABLE:  
+nexura_interview_sessions
+Field Name
+Data Type
+Required
+Default / Index
+Description
+session_id
+String (UUID v4)
+YES
+PK â€” partition key
+Unique interview session.
+user_id
+String
+YES
+GSI: user-interviews-index (PK), SK: started_at
+Owner.
+analysis_id
+String
+YES
+â€”
+FK to nexura_analyses. Skills this interview was based on.
+interview_type
+String
+YES
+â€”
+&apos;technical&apos; | &apos;hr&apos; | &apos;combined&apos;.
+difficulty
+String
+YES
+â€”
+&apos;beginner&apos; | &apos;intermediate&apos; | &apos;advanced&apos;.
+target_role
+String
+YES
+â€”
+Target job role for questions.
+total_questions
+Number
+YES
+â€”
+Total questions configured for session.
+questions_answered
+Number
+YES
+0
+Questions answered so far.
+overall_score
+Number
+NO
+null
+Final composite score /10. Set after evaluation.
+technical_score
+Number
+NO
+null
+Technical accuracy score /10.
+communication_score
+Number
+NO
+null
+Communication clarity score /10.
+confidence_score
+Number
+NO
+null
+Confidence level score /10.
+emotion_analysis
+Map
+NO
+null
+Nested: {confidence_level, pacing_rating, filler_word_count, overall_tone}.
+ai_feedback_summary
+String
+NO
+null
+AI-generated overall feedback paragraph. In user&apos;s language.
+questions
+List&lt;Map&gt;
+YES
+[]
+Each item: {question_id, question_text, answer_text, audio_s3_key, transcript, score, feedback, what_was_good, what_was_missing, suggestion}.
+bedrock_evaluation_id
+String
+NO
+null
+X-Ray trace ID of Bedrock evaluation call for debugging.
+status
+String
+YES
+&apos;setup&apos;
+&apos;setup&apos; | &apos;in_progress&apos; | &apos;processing&apos; | &apos;complete&apos; | &apos;failed&apos;.
+started_at
+String (ISO 8601)
+YES
+â€”
+Session start timestamp.
+completed_at
+String (ISO 8601)
+NO
+null
+Timestamp when user finished all questions.
+evaluated_at
+String (ISO 8601)
+NO
+null
+Timestamp when AI evaluation completed.
+Table: nexura_employability_scores
+TABLE:  
+nexura_employability_scores
+Field Name
+Data Type
+Required
+Default / Index
+Description
+score_id
+String (UUID v4)
+YES
+PK â€” partition key
+Unique score entry.
+user_id
+String
+YES
+GSI: user-scores-index (PK), SK: recorded_at
+Owner. Allows time-series score retrieval.
+composite_score
+Number (0-100)
+YES
+â€”
+Overall Employability Index Score.
+skill_gap_component
+Number
+YES
+â€”
+Score contribution from skill gap readiness (30% weight).
+roadmap_component
+Number
+YES
+â€”
+Score contribution from roadmap completion (25% weight).
+interview_component
+Number
+YES
+â€”
+Score contribution from interview average (30% weight).
+practice_component
+Number
+YES
+â€”
+Score contribution from practice XP (15% weight).
+score_delta
+Number
+NO
+null
+Change from previous score entry (positive = improvement).
+trigger_event
+String
+YES
+â€”
+What caused this score recalculation: &apos;task_completed&apos; | &apos;interview_evaluated&apos; | &apos;analysis_complete&apos; | &apos;practice_completed&apos;.
+trigger_entity_id
+String
+YES
+â€”
+ID of the entity that triggered recalculation (e.g., interview session_id).
+recorded_at
+String (ISO 8601)
+YES
+server timestamp
+When this score snapshot was recorded.
+Table: nexura_code_debug_sessions
+TABLE:  
+nexura_code_debug_sessions
+Field Name
+Data Type
+Required
+Default / Index
+Description
+debug_id
+String (UUID v4)
+YES
+PK â€” partition key
+Unique debug session.
+user_id
+String
+YES
+GSI: user-debug-index (PK), SK: created_at
+Owner.
+language
+String
+YES
+â€”
+Programming language: &apos;python&apos; | &apos;javascript&apos; | &apos;java&apos; | &apos;cpp&apos; | &apos;sql&apos;.
+submitted_code
+String
+YES
+â€”
+The code submitted by the user.
+problem_description
+String
+NO
+null
+Optional problem description in user&apos;s language.
+error_detected
+Boolean
+YES
+â€”
+Whether an error was found in the code.
+error_type
+String
+NO
+null
+Error category (e.g., &apos;IndentationError&apos;, &apos;NameError&apos;, &apos;LogicError&apos;).
+error_line
+Number
+NO
+null
+Line number of the error, if detected.
+error_explanation
+String
+NO
+null
+Plain-language error explanation in user&apos;s language.
+root_cause
+String
+NO
+null
+Root cause explanation.
+analogy
+String
+NO
+null
+Illustrative analogy in user&apos;s language.
+fixed_code
+String
+NO
+null
+AI-corrected version of the code.
+no_error_analysis
+String
+NO
+null
+If no error: what the code does + improvement suggestions.
+language_used
+String
+YES
+â€”
+Language preference active when session was created.
+created_at
+String (ISO 8601)
+YES
+server timestamp
+Debug session timestamp.
+2.4  Full API Endpoint Reference
+All endpoints are served at https://api.nexura.ai/v1. All requests and responses use JSON (Content-Type: application/json). All protected endpoints require a Bearer JWT token in the Authorization header. API Gateway validates the token before Lambda is invoked.
+Authentication Endpoints
+Method
+Endpoint
+Lambda Function
+Auth Required
+Description &amp; Response
+POST
+/auth/register
+auth_register_handler
+NO
+Creates new user account. Body: {full_name, email, password}. Returns: {user_id, message: &apos;OTP sent&apos;}
+POST
+/auth/verify-otp
+auth_verify_otp_handler
+NO
+Verifies email OTP. Body: {email, otp}. Returns: {access_token, refresh_token, user_id}
+POST
+/auth/login
+auth_login_handler
+NO
+Email/password login. Body: {email, password}. Returns: {access_token, refresh_token, user}
+POST
+/auth/google
+auth_google_handler
+NO
+Google OAuth2 login. Body: {id_token}. Returns: {access_token, refresh_token, user, is_new_user}
+POST
+/auth/refresh
+auth_refresh_handler
+NO
+Refreshes access token. Body: {refresh_token}. Returns: {access_token}
+POST
+/auth/logout
+auth_logout_handler
+YES
+Blacklists refresh token. Body: {refresh_token}. Returns: {message: &apos;Logged out&apos;}
+POST
+/auth/forgot-password
+auth_forgot_password_handler
+NO
+Sends OTP for password reset. Body: {email}. Returns: {message: &apos;OTP sent&apos;}
+POST
+/auth/reset-password
+auth_reset_password_handler
+NO
+Resets password after OTP. Body: {email, otp, new_password}. Returns: {message: &apos;Password updated&apos;}
+POST
+/auth/resend-otp
+auth_resend_otp_handler
+NO
+Resends verification OTP. Body: {email}. Returns: {message, expires_at}
+User Profile Endpoints
+Method
+Endpoint
+Lambda Function
+Auth Required
+Description &amp; Response
+GET
+/users/me
+user_get_profile_handler
+YES
+Returns full user profile object for authenticated user.
+PATCH
+/users/me
+user_update_profile_handler
+YES
+Updates profile fields. Body: any subset of user fields. Returns updated user object.
+GET
+/users/me/stats
+user_get_stats_handler
+YES
+Returns: {streak_count, xp_total, tasks_completed, interviews_done, days_active}.
+DELETE
+/users/me
+user_delete_account_handler
+YES
+Deletes account and all data. Body: {confirmation: &apos;DELETE&apos;}. Async â€” data purged within 24h.
+PATCH
+/users/me/language
+user_update_language_handler
+YES
+Updates language preference. Body: {language_code}. Returns updated user.
+PATCH
+/users/me/notifications
+user_update_notifications_handler
+YES
+Updates notification preferences. Body: {notification_prefs Map}. Returns updated prefs.
+POST
+/users/me/device-token
+user_register_device_handler
+YES
+Registers FCM/APNs token. Body: {token, platform: &apos;android&apos;|&apos;ios&apos;}. Returns: {success: true}
+Document Endpoints
+Method
+Endpoint
+Lambda Function
+Auth Required
+Description &amp; Response
+POST
+/documents/upload-url
+document_presigned_url_handler
+YES
+Generates pre-signed S3 PUT URL. Body: {document_type, file_name, mime_type}. Returns: {upload_url, document_id, expires_in: 300}
+POST
+/documents/:document_id/confirm
+document_confirm_upload_handler
+YES
+Confirms S3 upload complete. Triggers async parsing. Returns: {status: &apos;parsing&apos;, document_id}
+GET
+/documents
+document_list_handler
+YES
+Lists all documents for user. Query: ?type=resume|jd. Returns: [{document_id, document_type, file_name, is_current, uploaded_at, parse_status}]
+GET
+/documents/:document_id
+document_get_handler
+YES
+Returns full document metadata + parsed_text.
+DELETE
+/documents/:document_id
+document_delete_handler
+YES
+Deletes document record and S3 file. Returns: {deleted: true}
+PATCH
+/documents/:document_id/set-current
+document_set_current_handler
+YES
+Sets document as current resume or JD. Returns updated document.
+Analysis Endpoints
+Method
+Endpoint
+Lambda Function
+Auth Required
+Description &amp; Response
+POST
+/analyses
+analysis_trigger_handler
+YES
+Triggers a new skill gap analysis. Body: {resume_document_id, jd_document_id}. Dispatches to SQS. Returns: {analysis_id, status: &apos;queued&apos;}
+GET
+/analyses/:analysis_id
+analysis_get_handler
+YES
+Returns analysis result. If still processing: {status: &apos;processing&apos;}. If complete: full analysis object with gaps, score, embeddings.
+GET
+/analyses
+analysis_list_handler
+YES
+Lists all analyses for user sorted by created_at desc. Returns: [{analysis_id, readiness_score, status, created_at}]
+GET
+/analyses/:analysis_id/skill-gaps
+analysis_gaps_handler
+YES
+Returns detailed skill gaps list. Supports query: ?severity=high|medium|low&amp;type=technical|soft.
+GET
+/analyses/latest
+analysis_latest_handler
+YES
+Returns most recent complete analysis for the authenticated user. Shortcut used by Dashboard.
+Roadmap Endpoints
+Method
+Endpoint
+Lambda Function
+Auth Required
+Description &amp; Response
+POST
+/roadmaps
+roadmap_generate_handler
+YES
+Generates new roadmap. Body: {analysis_id, duration_days, daily_commitment_minutes, learning_style}. Dispatches to SQS. Returns: {roadmap_id, status: &apos;generating&apos;}
+GET
+/roadmaps/active
+roadmap_get_active_handler
+YES
+Returns user&apos;s current active roadmap with all weeks and task structure (not task content, just metadata).
+GET
+/roadmaps/:roadmap_id
+roadmap_get_handler
+YES
+Returns full roadmap including all tasks grouped by week.
+GET
+/roadmaps/:roadmap_id/today
+roadmap_today_handler
+YES
+Returns today&apos;s tasks for the active roadmap. Includes full task content. Used by Dashboard Today card.
+POST
+/roadmaps/:roadmap_id/tasks/:task_id/complete
+task_complete_handler
+YES
+Marks a task as complete. Triggers: XP award, score recalculation, adaptive engine check. Returns: {task, xp_earned, streak_updated, score_delta}
+POST
+/roadmaps/:roadmap_id/tasks/:task_id/note
+task_note_handler
+YES
+Saves/updates a note on a task. Body: {note_text}. Returns updated task.
+GET
+/roadmaps/history
+roadmap_history_handler
+YES
+Lists all roadmaps for user (including completed/archived).
+Practice Endpoints
+Method
+Endpoint
+Lambda Function
+Auth Required
+Description &amp; Response
+POST
+/practice/sessions
+practice_start_handler
+YES
+Starts a practice session. Body: {topic, task_id (optional), exercise_type}. AI generates questions. Returns: {session_id, questions[]}
+POST
+/practice/sessions/:session_id/answer
+practice_submit_answer_handler
+YES
+Submits an answer. Body: {question_id, user_answer}. Returns: {is_correct, correct_answer, explanation, xp_earned}
+POST
+/practice/sessions/:session_id/complete
+practice_complete_handler
+YES
+Marks session complete. Returns: {score_percent, xp_earned, summary, next_recommended_topic}
+GET
+/practice/sessions
+practice_list_handler
+YES
+Lists practice history for user. Query: ?topic=&amp;limit=20. Returns: [{session_id, topic, score_percent, xp_earned, completed_at}]
+GET
+/practice/sessions/:session_id
+practice_get_handler
+YES
+Returns full practice session including all Q&amp;A.
+Code Debug Endpoints
+Method
+Endpoint
+Lambda Function
+Auth Required
+Description &amp; Response
+POST
+/debug
+debug_submit_handler
+YES
+Submits code for analysis. Body: {language, code, problem_description (optional)}. Async processing. Returns: {debug_id, status: &apos;processing&apos;}
+GET
+/debug/:debug_id
+debug_get_result_handler
+YES
+Returns debug result. If processing: {status}. If complete: full debug object with error analysis, explanation, fixed code.
+GET
+/debug/history
+debug_history_handler
+YES
+Lists recent debug sessions for user. Query: ?limit=10. Returns last 10 sessions.
+Interview Endpoints
+Method
+Endpoint
+Lambda Function
+Auth Required
+Description &amp; Response
+POST
+/interviews
+interview_setup_handler
+YES
+Creates interview session. Body: {analysis_id, interview_type, difficulty, total_questions, target_role}. AI generates questions. Returns: {session_id, questions[{question_id, question_text}]}
+GET
+/interviews/:session_id
+interview_get_session_handler
+YES
+Returns current interview session state including all questions and answered status.
+POST
+/interviews/:session_id/upload-answer
+interview_answer_upload_url_handler
+YES
+Gets pre-signed S3 PUT URL for audio answer upload. Body: {question_id, mime_type}. Returns: {upload_url, audio_s3_key}
+POST
+/interviews/:session_id/submit-answer
+interview_submit_answer_handler
+YES
+Submits an answer (text OR confirms audio upload). Body: {question_id, answer_text OR audio_s3_key}. Returns: {submitted: true}
+POST
+/interviews/:session_id/evaluate
+interview_evaluate_handler
+YES
+Triggers AI evaluation of all answers. Dispatches to SQS worker. Returns: {status: &apos;evaluating&apos;}
+GET
+/interviews/:session_id/feedback
+interview_get_feedback_handler
+YES
+Returns full feedback report. Includes overall scores, per-question feedback, emotion analysis, AI summary.
+GET
+/interviews
+interview_list_handler
+YES
+Lists all interview sessions for user sorted newest first.
+Score &amp; Dashboard Endpoints
+Method
+Endpoint
+Lambda Function
+Auth Required
+Description &amp; Response
+GET
+/score/current
+score_current_handler
+YES
+Returns current Employability Index Score with all component scores and overall label.
+GET
+/score/history
+score_history_handler
+YES
+Returns time-series array of score entries. Query: ?days=30|60|90. Used for dashboard chart.
+GET
+/score/recommendations
+score_recommendations_handler
+YES
+Returns 3â€“5 specific next-step actions with estimated score impact.
+GET
+/dashboard
+dashboard_summary_handler
+YES
+Aggregated dashboard payload: current score, today&apos;s tasks, streak, active roadmap progress, recent activity. Single call to populate the home screen.
+Ask AI (Contextual Q&amp;A) Endpoint
+Method
+Endpoint
+Lambda Function
+Auth Required
+Description &amp; Response
+POST
+/ai/ask
+ai_ask_handler
+YES
+Contextual Q&amp;A within a task or debug session. Body: {question, context_type: &apos;task&apos;|&apos;debug&apos;, context_id, language_code}. Returns: {answer} in user&apos;s language.
+WebSocket Endpoints (Transcription Streaming)
+Method
+Endpoint
+Lambda Function
+Auth Required
+Description &amp; Response
+WS CONNECT
+wss://ws.nexura.ai/transcribe
+ws_connect_handler
+YES
+Establishes WebSocket for real-time transcription. Auth via token query param.
+WS MESSAGE
+wss://ws.nexura.ai/transcribe
+ws_transcription_handler
+YES
+Receives audio chunks from client, streams to Amazon Transcribe, sends back partial transcription events.
+WS DISCONNECT
+wss://ws.nexura.ai/transcribe
+ws_disconnect_handler
+YES
+Cleans up connection state from ElastiCache on disconnect.
+2.5  Request &amp; Response Payload Shapes
+All payloads are JSON. All responses follow a standard envelope format. Error responses are consistent across all endpoints.
+Standard Success Response Envelope
+Status Code
+200 OK (GET, PATCH), 201 Created (POST), 204 No Content (DELETE)
+Content-Type
+application/json
+Body shape
+{&quot;success&quot;: true, &quot;data&quot;: { ...payload }, &quot;meta&quot;: { &quot;request_id&quot;: &quot;uuid&quot;, &quot;timestamp&quot;: &quot;ISO8601&quot; } }
+data field
+Contains the actual response payload. Type depends on endpoint.
+meta field
+Always present. request_id enables log correlation with X-Ray and Sentry.
+Standard Error Response Envelope
+4xx Status
+400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found, 409 Conflict, 422 Unprocessable Entity, 429 Too Many Requests
+5xx Status
+500 Internal Server Error, 502 Bad Gateway (upstream AI failure), 503 Service Unavailable
+Body shape
+{&quot;success&quot;: false, &quot;error&quot;: { &quot;code&quot;: &quot;ERROR_CODE&quot;, &quot;message&quot;: &quot;Human-readable message in user&apos;s language&quot;, &quot;field&quot;: &quot;email&quot; (for validation errors) }, &quot;meta&quot;: { &quot;request_id&quot;: &quot;uuid&quot; } }
+error.code
+Machine-readable constant. Examples: AUTH_INVALID_CREDENTIALS, VALIDATION_EMAIL_INVALID, DOCUMENT_NOT_FOUND, ANALYSIS_IN_PROGRESS, RATE_LIMIT_EXCEEDED.
+error.field
+Present only for field-level validation errors. Maps to the exact field name that failed.
+Async Operation Pattern
+For operations that involve AI processing (analysis, roadmap generation, interview evaluation), the endpoint returns immediately with a job ID and the client polls for completion.
+Step 1 â€” Trigger
+POST /analyses â†’ 202 Accepted â†’ { analysis_id, status: &apos;queued&apos;, poll_url: &apos;/analyses/uuid&apos;, poll_interval_seconds: 3 }
+Step 2 â€” Poll
+GET /analyses/:analysis_id â†’ { status: &apos;processing&apos;, progress: 45 } â€” client polls every 3 seconds
+Step 3 â€” Complete
+GET /analyses/:analysis_id â†’ { status: &apos;complete&apos;, data: { ...full analysis } } â€” client stops polling
+Step 4 â€” Failed
+GET /analyses/:analysis_id â†’ { status: &apos;failed&apos;, error: { code, message } } â€” client shows error UI and offers retry
+Timeout
+If status is still &apos;processing&apos; after 120 seconds, client displays &apos;Taking longer than usual...&apos; and continues polling with 10s interval.
+Webhook (future)
+In production, SES or SNS webhook will push completion notification instead of polling, when device token is available.
+2.6  Inter-Service Communication
+Service Pair
+Communication Method
+Details
+Frontend â†’ API Gateway
+HTTPS REST (Axios)
+All API calls. JWT in Authorization header. Response interceptor handles 401 â†’ auto-refresh token flow.
+Frontend â†’ WebSocket API
+WSS (WebSocket)
+Interview transcription only. Sends binary audio chunks, receives JSON transcription events.
+API Gateway â†’ Lambda (sync)
+AWS Lambda Proxy Integration
+Sub-50ms routing. API GW validates JWT before invoking Lambda. Passes full request context.
+Lambda â†’ DynamoDB
+AWS SDK v3 (boto3)
+Direct SDK calls. Table names from env vars. Read operations use eventual consistency for non-critical reads.
+Lambda â†’ S3
+AWS SDK v3 (boto3)
+File reads use direct GetObject. File writes use pre-signed URLs (client uploads directly to S3 â€” no Lambda in upload path).
+Lambda â†’ Bedrock
+AWS SDK v3 (boto3)
+Synchronous InvokeModel API. Streaming response for long outputs (roadmap generation). Retry on throttle: 3 attempts, exponential backoff.
+Lambda â†’ Transcribe
+AWS SDK (start_stream_transcription)
+Streaming transcription. Audio bytes sent chunk-by-chunk. Transcription events received async.
+Lambda â†’ SQS (produce)
+AWS SDK send_message
+Used by: analysis trigger, roadmap generation trigger, interview evaluation trigger. Message body is JSON with entity IDs and metadata.
+SQS â†’ Lambda (consume)
+SQS event source mapping
+Lambda polls SQS automatically. Batch size: 1 (one AI task per invocation for isolation). Visibility timeout: 5 minutes.
+Lambda â†’ ElastiCache Redis
+redis-py 5.0 (SSL)
+Session cache, rate limiting, roadmap daily task cache. Connection pooled within Lambda execution context.
+Lambda â†’ OpenSearch
+opensearch-py 2.4
+Vector similarity search (k-NN queries). Used only by analysis worker. IAM signed requests.
+Lambda â†’ SES
+AWS SDK send_email
+OTP emails, welcome emails, weekly summaries. HTML + plain text templates stored in S3.
+Lambda â†’ SNS
+AWS SDK publish
+Mobile push notification delivery. SNS topic per user. Subscribers: FCM platform endpoint + APNs platform endpoint.
+Lambda â†’ Lambda (direct)
+AWS SDK invoke (async)
+Used only for: score recalculation after task complete (analysis_handler invokes score_handler async). Keeps handler responsibilities separate.
+2.7  Authentication Flow â€” Full Detail
+Token Architecture
+Access Token
+JWT signed with RS256 (2048-bit RSA private key stored in AWS Secrets Manager). Expiry: 15 minutes. Payload: { user_id, email, email_verified, iat, exp }.
+Refresh Token
+Opaque UUID v4. Stored hashed in DynamoDB nexura_refresh_tokens table. Expiry: 30 days. Rotated on every use (refresh rotation).
+Token Storage â€” Web
+Access token: in-memory (Zustand store). Refresh token: httpOnly, SameSite=Strict cookie. Never accessible to JavaScript.
+Token Storage â€” Mobile
+Access token: in-memory (Zustand). Refresh token: iOS Keychain / Android Keystore via expo-secure-store. Hardware-backed encryption.
+Public Key Exposure
+RS256 public key exposed at GET /auth/.well-known/jwks.json. API Gateway JWT Authoriser uses this to validate tokens without hitting any Lambda.
+Token Blacklist
+On logout, refresh token is deleted from DynamoDB. Access tokens are short-lived (15min) so no active blacklist needed for access tokens.
+Auth Flow â€” Email Registration
+Step 1
+POST /auth/register â†’ Lambda creates user record (email_verified=false, password_hash=bcrypt(pw,12)) â†’ dispatches OTP to SES via SQS.
+Step 2
+User receives OTP email â†’ POST /auth/verify-otp â†’ Lambda validates OTP (pyotp.TOTP) â†’ sets email_verified=true â†’ returns access_token + refresh_token.
+Step 3
+Client stores tokens. All subsequent requests include access_token in Authorization: Bearer header.
+Step 4
+Access token expires (15min) â†’ client&apos;s Axios interceptor catches 401 â†’ sends refresh_token to POST /auth/refresh â†’ receives new access_token â†’ retries original request transparently.
+Step 5
+Refresh token expires (30 days) or user logs out â†’ client cleared â†’ redirect to login.
+Auth Flow â€” Google OAuth2
+Step 1
+User taps &apos;Continue with Google&apos; â†’ Google Sign-In SDK generates id_token.
+Step 2
+POST /auth/google with {id_token} â†’ Lambda calls Google tokeninfo endpoint to verify â†’ extracts email, name, sub from Google payload.
+Step 3
+Lambda checks if email exists in nexura_users â†’ if yes: returns tokens for existing user (is_new_user: false). If no: creates new user with email_verified=true (Google-verified), returns tokens (is_new_user: true).
+Step 4
+If is_new_user: true â†’ client navigates to Profile Setup (Step 2 of 4) to complete onboarding.
+2.8  AI Pipeline â€” How Data Flows
+Skill Gap Analysis Pipeline
+1. Ingest
+POST /analyses â†’ Lambda validates document IDs â†’ publishes to SQS analysis_queue: {analysis_id, user_id, resume_doc_id, jd_doc_id}. API returns 202 immediately.
+2. Parse
+analysis_worker Lambda: fetches resume and JD parsed_text from DynamoDB â†’ if parse_status=pending: downloads file from S3 â†’ runs PyMuPDF/python-docx â†’ saves parsed_text to DynamoDB.
+3. NLP Extract
+Runs spaCy NER over resume text â†’ extracts named technical skills, technologies, tools â†’ same for JD â†’ builds structured skill lists.
+4. Embed
+Calls Amazon Bedrock Titan Embeddings v2 API with resume skills text â†’ receives 1024-dim float vector â†’ upserts to OpenSearch with analysis_id.
+5. Semantic Match
+Queries OpenSearch k-NN index with JD skills vector â†’ finds top-50 semantically similar items â†’ scores each gap (0.0â€“1.0 semantic similarity).
+6. LLM Analysis
+Builds structured prompt: resume skills JSON + JD requirements JSON + semantic match scores â†’ sends to Bedrock Claude claude-sonnet-4-6 â†’ LLM returns JSON: {readiness_score, technical_gaps[], soft_skill_gaps[], certification_gaps[], matched_skills[]}.
+7. Translate
+Calls Amazon Translate API on gap descriptions and recommendations â†’ translates to user&apos;s language preference.
+8. Save
+Writes complete analysis result to DynamoDB nexura_analyses table. Updates status to &apos;complete&apos;. Triggers score recalculation via async Lambda invoke.
+9. Notify
+Sends push notification: &apos;Analysis complete â€” your readiness score is X%&apos; via SNS.
+Roadmap Generation Pipeline
+1. Trigger
+POST /roadmaps â†’ validates analysis is complete â†’ publishes to SQS roadmap_queue: {roadmap_id, analysis_id, duration_days, commitment_minutes, learning_style, language}.
+2. Build Prompt
+roadmap_worker Lambda: fetches analysis gaps + user career goal â†’ constructs detailed LangChain prompt with structured output requirement (JSON schema).
+3. Generate
+Calls Bedrock Claude claude-sonnet-4-6 with streaming enabled â†’ receives streaming JSON for 30 or 60 days of tasks â†’ parses incrementally.
+4. Translate
+For each task&apos;s content_body, calls Amazon Translate to localise to user&apos;s language.
+5. Schedule
+Assigns scheduled_date to each task starting from today. Sets week_number based on day_number. Calculates target_end_date.
+6. Persist
+Batch-writes all tasks to DynamoDB nexura_roadmap_tasks using transact_write_items (25 items per transaction). Roadmap status set to &apos;active&apos;.
+7. Cache
+Stores today&apos;s tasks in ElastiCache Redis (key: roadmap:{roadmap_id}:today, TTL: midnight same day).
+Interview Evaluation Pipeline
+1. Audio Upload
+Client uploads audio to S3 via pre-signed URL. Lambda confirms upload and stores audio_s3_key on question record.
+2. Transcription
+POST /interviews/session_id/evaluate â†’ evaluation_worker Lambda: for each question with audio: calls Amazon Transcribe start_transcription_job â†’ waits for completion (polls every 2s up to 120s) â†’ saves transcript to DynamoDB.
+3. Emotion Analysis
+Calls custom emotion classifier Lambda with audio file â†’ returns {confidence_level, pacing, filler_words, tone}. Classifier uses pre-trained lightweight PyTorch model deployed as Lambda layer.
+4. LLM Evaluate
+For each question: sends {question_text, transcript, job_role, difficulty} to Bedrock â†’ receives {score_out_of_10, what_was_good, what_was_missing, suggestion}.
+5. Score Composite
+Calculates: technical_score = mean of all question scores. communication_score from transcript clarity. confidence_score from emotion model. overall_score = weighted average.
+6. Summary
+Single Bedrock call: sends all Q&amp;A pairs + component scores â†’ receives overall_feedback paragraph in user&apos;s language.
+7. Translate
+Translate per-question feedback and summary to user&apos;s language.
+8. Save
+Updates nexura_interview_sessions: all scores, emotion_analysis, ai_feedback_summary, per-question feedback. Sets status to &apos;complete&apos;.
+9. Score Update
+Async Lambda invoke to score service: recalculates composite Employability Index Score, saves new entry to nexura_employability_scores.
+10. Notify
+Push notification: &apos;Interview feedback ready â€” you scored X/10&apos;.
+2.9  File Upload &amp; Processing Pipeline
+NEXURA uses a pre-signed URL pattern for all file uploads. Files never pass through Lambda â€” they go directly from the client to S3. This eliminates Lambda memory limits, binary encoding overhead, and reduces cost.
+Step 1 â€” Request Upload URL
+Client calls POST /documents/upload-url with {document_type, file_name, mime_type}. Lambda generates S3 pre-signed PUT URL (expires: 300 seconds) and returns: {upload_url, document_id, s3_key}.
+Step 2 â€” Direct Upload
+Client uses the pre-signed URL to PUT the file directly to S3. No Lambda involved. Max file size: 5MB enforced by S3 pre-signed URL condition. CORS policy on S3 bucket allows PUT from nexura.ai origin.
+Step 3 â€” Confirm
+Client calls POST /documents/:document_id/confirm. Lambda verifies file exists in S3 (HeadObject). Sets parse_status to &apos;pending&apos;. Dispatches to SQS document_parse_queue.
+Step 4 â€” Parse Worker
+document_parse_worker Lambda: downloads file from S3 â†’ detects mime_type â†’ routes to PyMuPDF (PDF) or python-docx (DOCX) â†’ extracts full text â†’ sets parsed_text + parse_status=&apos;complete&apos; in DynamoDB.
+Step 5 â€” Notify Client
+Poll: client polls GET /documents/:document_id until parse_status=&apos;complete&apos;. OR WebSocket: server pushes parse_complete event to client&apos;s active WebSocket connection.
+Interview Audio Upload
+Same pre-signed URL pattern. Audio recorded in WebM/Opus format (mobile) or MP3 (fallback). S3 lifecycle policy: delete audio files after 90 days unless user opts to retain.
+S3 Bucket Structure
+nexura-users-{account_id}: users/{user_id}/documents/{document_id}.{ext} for resumes/JDs. users/{user_id}/audio/{session_id}/{question_id}.webm for interview audio. Public assets in separate nexura-assets-{account_id} bucket behind CloudFront.
+2.10  Error Handling Strategy
+Lambda Exception Handling
+All Lambda handlers wrapped in a global try/except. Uncaught exceptions log to CloudWatch + Sentry with full context (user_id, request_id, stack trace). Return standard error envelope with 500 status.
+Custom Exception Classes
+AuthError (401/403), ValidationError (400/422), NotFoundError (404), ConflictError (409), RateLimitError (429), AIError (502), StorageError (500). Each maps to a specific HTTP status and error.code constant.
+Bedrock Failures
+If Bedrock returns ThrottlingException: retry 3 times with exponential backoff (1s, 2s, 4s). If ModelTimeoutException: fallback to Haiku model. If still failing: return {status: &apos;failed&apos;, error: {code: &apos;AI_SERVICE_UNAVAILABLE&apos;}}. User shown &apos;AI is busy, retry in a moment.&apos;
+SQS Dead Letter Queue
+Each SQS queue has a DLQ configured (maxReceiveCount: 3). If a worker Lambda fails 3 times processing a message, it goes to DLQ. CloudWatch alarm fires. Engineering team alerted. Failed item is manually reviewed.
+DynamoDB Throttling
+Use exponential backoff on ProvisionedThroughputExceededException. PAY_PER_REQUEST mode reduces throttling risk. Hot partition mitigation: add random suffix to PK for write-heavy tables.
+S3 Upload Failures
+Pre-signed URL expiry (5 min). Client retries upload if PUT fails. If 3 consecutive failures: client shows &apos;Upload failed, check your connection&apos; and offers manual retry button.
+Transcription Timeout
+If Transcribe job doesn&apos;t complete within 120s: mark question answer as text-only evaluation. Log TranscriptionTimeout metric to CloudWatch. User not shown a failure â€” evaluation proceeds on text.
+Frontend Error Boundary
+React Error Boundary wraps every major screen. If a component crashes: shows a fallback &apos;Something went wrong, tap to retry&apos; card without crashing the whole app.
+Idempotency
+All POST endpoints that trigger async work (POST /analyses, POST /roadmaps, POST /interviews/evaluate) are idempotent: if called twice with same IDs, second call returns existing entity rather than creating a duplicate.
+2.11  Environment Variables &amp; Secrets
+All environment variables follow the naming convention NEXURA_{CATEGORY}_{NAME}. Sensitive values are stored in AWS Secrets Manager. Non-sensitive config is in AWS SSM Parameter Store. Lambda functions are granted read access to their specific secrets via IAM role.
+Variable Name
+Stored In
+Description / Example
+NEXURA_JWT_PRIVATE_KEY
+Secrets Manager
+RSA-2048 private key for signing JWT access tokens. Rotated every 90 days.
+NEXURA_JWT_PUBLIC_KEY
+Secrets Manager
+RSA-2048 public key. Also exposed at /auth/.well-known/jwks.json.
+NEXURA_JWT_ACCESS_EXPIRY
+SSM Parameter
+Access token expiry in seconds. Default: 900 (15 minutes).
+NEXURA_JWT_REFRESH_EXPIRY
+SSM Parameter
+Refresh token expiry in days. Default: 30.
+NEXURA_GOOGLE_CLIENT_ID
+Secrets Manager
+Google OAuth2 client ID for ID token verification.
+NEXURA_DB_USERS_TABLE
+SSM Parameter
+DynamoDB table name: nexura_users.
+NEXURA_DB_DOCUMENTS_TABLE
+SSM Parameter
+DynamoDB table name: nexura_documents.
+NEXURA_DB_ANALYSES_TABLE
+SSM Parameter
+DynamoDB table name: nexura_analyses.
+NEXURA_DB_ROADMAPS_TABLE
+SSM Parameter
+DynamoDB table name: nexura_roadmaps.
+NEXURA_DB_TASKS_TABLE
+SSM Parameter
+DynamoDB table name: nexura_roadmap_tasks.
+NEXURA_DB_INTERVIEWS_TABLE
+SSM Parameter
+DynamoDB table name: nexura_interview_sessions.
+NEXURA_DB_PRACTICE_TABLE
+SSM Parameter
+DynamoDB table name: nexura_practice_sessions.
+NEXURA_DB_SCORES_TABLE
+SSM Parameter
+DynamoDB table name: nexura_employability_scores.
+NEXURA_DB_DEBUG_TABLE
+SSM Parameter
+DynamoDB table name: nexura_code_debug_sessions.
+NEXURA_S3_USERS_BUCKET
+SSM Parameter
+S3 bucket name for user document and audio storage.
+NEXURA_S3_ASSETS_BUCKET
+SSM Parameter
+S3 bucket name for app static assets.
+NEXURA_REDIS_URL
+Secrets Manager
+ElastiCache Redis cluster URL with SSL. Format: rediss://user:pass@host:6380.
+NEXURA_OPENSEARCH_ENDPOINT
+SSM Parameter
+OpenSearch Serverless collection endpoint URL.
+NEXURA_OPENSEARCH_INDEX
+SSM Parameter
+Index name for skill embeddings: nexura_skill_embeddings.
+NEXURA_BEDROCK_MODEL_SONNET
+SSM Parameter
+Bedrock model ID: claude-sonnet-4-6
+NEXURA_BEDROCK_MODEL_HAIKU
+SSM Parameter
+Bedrock model ID: claude-haiku-4-5-20251001
+NEXURA_BEDROCK_EMBED_MODEL
+SSM Parameter
+Bedrock embedding model: amazon.titan-embed-text-v2:0
+NEXURA_SQS_ANALYSIS_QUEUE
+SSM Parameter
+SQS queue URL for analysis tasks.
+NEXURA_SQS_ROADMAP_QUEUE
+SSM Parameter
+SQS queue URL for roadmap generation tasks.
+NEXURA_SQS_INTERVIEW_QUEUE
+SSM Parameter
+SQS queue URL for interview evaluation tasks.
+NEXURA_SQS_PARSE_QUEUE
+SSM Parameter
+SQS queue URL for document parsing tasks.
+NEXURA_SES_FROM_EMAIL
+SSM Parameter
+Verified SES sender: noreply@nexura.ai
+NEXURA_SNS_PUSH_TOPIC_PREFIX
+SSM Parameter
+SNS topic ARN prefix for push notifications.
+NEXURA_SENTRY_DSN
+Secrets Manager
+Sentry DSN for error reporting. Not set in local dev.
+NEXURA_AWS_REGION
+SSM Parameter
+Deployment region: ap-south-1 (Mumbai).
+NEXURA_ENVIRONMENT
+SSM Parameter
+&apos;development&apos; | &apos;staging&apos; | &apos;production&apos;. Controls logging verbosity and feature flags.
+NEXURA_RATE_LIMIT_REQUESTS
+SSM Parameter
+Max requests per user per minute. Default: 60.
+NEXURA_AI_MAX_TOKENS
+SSM Parameter
+Max tokens per Bedrock request. Default: 4096.
+2.12  Security Model
+Transport Security
+All traffic over HTTPS/TLS 1.2+. API Gateway enforces HTTPS. WebSocket uses WSS. S3 pre-signed URLs are HTTPS only. HSTS header on all responses.
+Authentication
+RS256 JWT (15-minute access tokens). Refresh token rotation (new token on each refresh, old invalidated). JWT validated by API Gateway before Lambda invocation.
+Authorisation
+IAM roles on Lambda follow least-privilege: each Lambda has read/write only on its own DynamoDB tables. No Lambda has full DynamoDB access. Resource-based policies on S3 bucket.
+Input Validation
+Pydantic v2 validates all request bodies (type, length, format constraints). bleach strips HTML from all user text inputs. SQL injection: N/A (DynamoDB, no SQL). LLM prompt injection: all user input is clearly delimited in prompts with XML tags to prevent prompt injection.
+Data Encryption at Rest
+S3 Server-Side Encryption with KMS (SSE-KMS) on all buckets. DynamoDB encryption at rest with KMS. ElastiCache encryption at rest enabled.
+Data Encryption in Transit
+All service-to-service calls within AWS use SSL/TLS. ElastiCache connection uses rediss:// (SSL). OpenSearch uses HTTPS. DynamoDB SDK uses HTTPS endpoints.
+PII Protection
+user_id (not email) used as FK in all non-auth tables. Resume text and audio are stored in user-specific S3 paths. Pre-signed URLs for direct access (no Lambda can leak S3 URLs). All PII fields in nexura_users encrypted with KMS customer-managed key.
+Rate Limiting
+Redis sliding window counter: 60 requests/user/minute globally. Specific limits: POST /analyses: 5/hour. POST /interviews: 10/day. POST /debug: 30/hour. Exceeded requests return 429 with Retry-After header.
+WAF Rules
+AWS WAF in front of API Gateway. Rules: AWS Core Rule Set (blocks SQLi, XSS), AWSManagedRulesKnownBadInputsRuleSet, IP rate limit (1000 req/5min per IP). CloudFront WAF for frontend.
+Secret Rotation
+JWT private key: 90-day automatic rotation via Secrets Manager. Password hashes: bcrypt with 12 rounds (brute-force resistant at 2025 hardware). Service credentials: rotated on every deployment via CDK.
+Data Residency
+All data stored in ap-south-1 (Mumbai). No cross-region replication in MVP. User data stays in India per IT Act compliance requirements.
+Audit Logging
+Every write operation to DynamoDB logs user_id + timestamp + action to CloudWatch. S3 bucket access logging enabled. API Gateway access logs capture all requests (IP, user_id, endpoint, status).
+GDPR / Privacy
+DELETE /users/me triggers async full data purge: DynamoDB records, S3 files, OpenSearch vectors, Redis keys. Purge complete within 24 hours. Confirmation email sent to user.
+2.13  Scalability &amp; Performance
+Concurrency Targets
+MVP: 500 concurrent users. Scale target (Year 1): 10,000 concurrent. Architecture supports this without changes â€” only cost increases.
+Lambda Concurrency
+Default account concurrency limit: 1000. Reserved concurrency on analysis_worker: 50 (prevents AI cost overruns). Provisioned concurrency on auth + dashboard handlers (10 each) to eliminate cold starts on most-used paths.
+API Latency Targets
+Auth endpoints: &lt; 300ms p99. Dashboard (cached): &lt; 200ms p99. Analysis trigger (async): &lt; 500ms p99. Score current (cached): &lt; 150ms p99.
+DynamoDB Performance
+PAY_PER_REQUEST billing auto-scales. Hot paths (dashboard, score) served from Redis cache (TTL 15 minutes). DynamoDB read consistency: eventual for dashboard, strong for auth and financial-adjacent operations.
+ElastiCache Caching Strategy
+Cache-aside pattern. Lambda checks Redis first â†’ on miss: reads DynamoDB â†’ writes to Redis with TTL â†’ returns data. Key namespaces: user:{uid}:profile (TTL 900s), roadmap:{rid}:today (TTL until midnight), score:{uid}:current (TTL 300s).
+S3 Performance
+CloudFront CDN serves all static assets. S3 Transfer Acceleration enabled for upload bucket. Multi-part upload for files &gt; 10MB (resume unlikely, but future-proofed).
+Bedrock Rate Limits
+Claude claude-sonnet-4-6 on-demand: 50 RPM (requests per minute). Mitigated by: Haiku fallback for simple tasks, SQS queuing of heavy tasks (no per-user synchronous wait), ElastiCache caching of repeated prompts (e.g., same JD analysed by 100 users â†’ cached response).
+Lambda Cold Starts
+Python 3.11 + container image: ~1.5s cold start. Mitigations: provisioned concurrency on hot paths, Lambda SnapStart (Java alternative not applicable), keep handler imports lazy, connection pooling in global scope (not per-invocation).
+Cost Optimisation
+Heavy AI tasks (roadmap gen, interview eval) queued async â†’ no synchronous Lambda timeout pressure. Haiku model used for ~60% of prompts (cost 10x lower). ElastiCache reduces DynamoDB reads ~70%. CloudFront serves static assets at near-zero origin cost.
+End of NEXURA Backend Technical Document
+Section 1: Technology Stack  Â·  Section 2: Backend Architecture
+Divas of AI  |  Lead: Akshaya M  |  AWS AI for Bharat Hackathon

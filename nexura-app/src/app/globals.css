@@ -1,0 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&family=JetBrains+Mono:wght@400&display=swap');
+@import "tailwindcss";
+
+/* NEXURA Design System - From Learning to Earning */
+
+:root {
+  /* Dark Mode (Primary) */
+  --color-bg-primary: #0A0E27;
+  --color-surface-1: #0D1B4B;
+  --color-surface-2: #111827;
+  --color-surface-3: #1F2937;
+  --color-border: #374151;
+  --color-text-primary: #F9FAFB;
+  --color-text-secondary: #9CA3AF;
+  --color-text-disabled: #6B7280;
+  --color-brand-blue: #1A56DB;
+  --color-brand-blue-hover: #3B82F6;
+  --color-brand-gold: #C9A84C;
+  --color-bright-gold: #F5C842;
+  --color-success: #22C55E;
+  --color-warning: #F59E0B;
+  --color-error: #EF4444;
+  --color-info: #38BDF8;
+  --shadow-card: rgba(0,0,0,0.25);
+  --shadow-button: rgba(26,86,219,0.4);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --color-bg-primary: #F8FAFF;
+    --color-surface-1: #FFFFFF;
+    --color-surface-2: #F1F5F9;
+    --color-surface-3: #E2E8F0;
+    --color-border: #E2E8F0;
+    --color-text-primary: #0F172A;
+    --color-text-secondary: #475569;
+    --color-text-disabled: #CBD5E1;
+    --shadow-card: rgba(0,0,0,0.06);
+    --shadow-button: rgba(26,86,219,0.3);
+  }
+}
+
+@theme inline {
+  --color-background: var(--color-bg-primary);
+  --color-foreground: var(--color-text-primary);
+  --font-sans: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Poppins', 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+}
+
+/* NEXURA Hero Gradient */
+.nexura-gradient {
+  background: linear-gradient(135deg, #0A0E27 0%, #0D1B4B 50%, #0A1A3A 100%);
+}
+
+/* CTA Button Gradient */
+.btn-gradient {
+  background: linear-gradient(90deg, #1A56DB 0%, #3B82F6 100%);
+  box-shadow: 0 4px 16px rgba(26, 86, 219, 0.4);
+}
+
+.btn-gradient:hover {
+  background: linear-gradient(90deg, #3B82F6 0%, #1A56DB 100%);
+  box-shadow: 0 4px 24px rgba(26, 86, 219, 0.55);
+}
+
+/* Score Gauge */
+.score-ring-low { stroke: #EF4444; }
+.score-ring-mid { stroke: #F59E0B; }
+.score-ring-high { stroke: #22C55E; }
+
+/* Card glow */
+.card-glow {
+  box-shadow: 0 0 24px rgba(26, 86, 219, 0.15);
+}
+
+/* Animations */
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}

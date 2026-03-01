@@ -1,0 +1,436 @@
+﻿NEXURA
+From Learning to Earning
+Product Requirements Document (PRD)
+Project Name
+NEXURA â€” AI Career Acceleration Platform
+Team
+Divas of AI  |  Lead: Akshaya M
+Hackathon
+AWS AI for Bharat Hackathon
+
+1. Executive Summary
+NEXURA is an end-to-end, AI-powered career acceleration platform built for Indian students and early-career developers â€” especially those from Tier-2 and Tier-3 cities who face language barriers, lack of personalised mentorship, and fragmented learning resources. Its core tagline, &quot;From Learning to Earning,&quot; captures the full journey it enables: from uploading a resume to landing a job.
+
+NEXURA solves five critical, interconnected problems:
+60% of Indian graduates are not job-ready upon graduation.
+Students lack personalized, goal-directed career guidance.
+Learning is fragmented â€” random YouTube tutorials do not build job-ready skill stacks.
+Language barriers exclude Tier-2/3 students from quality technical education.
+There is no measurable &quot;employability score&quot; to track readiness or progress.
+
+NEXURA addresses all five through six tightly integrated AI modules: a Skill Gap Analyzer, an Adaptive Learning Engine, an Emotion-Aware Mock Interview system, a Multilingual Code Debug Explainer, an Employability Index Dashboard, and a Responsible AI Bias Monitor â€” all running on a serverless AWS infrastructure.
+2. Product Vision &amp; Goals
+2.1  Vision Statement
+To become India&apos;s most inclusive, measurable, and AI-driven career readiness platform â€” bridging the gap between academic learning and industry employment, especially for students in underserved regions.
+
+2.2  Primary Goals
+Deliver a single, end-to-end career acceleration system (not just courses, not just interview prep).
+Provide a personalized, performance-based adaptive roadmap (30/60-day structured plans).
+Make AI-driven career tools accessible in Hindi and regional Indian languages.
+Introduce a quantifiable Employability Index Score so students always know where they stand.
+Align skill development with government employment initiatives and industry frameworks.
+Ensure fair, bias-free AI evaluation for all users regardless of background.
+
+2.3  Key Differentiators from Existing Solutions
+NEXURA Advantage
+End-to-End Career Acceleration â€” not just courses or interviews in isolation
+Multilingual AI with Hindi + regional language support
+Performance-based Adaptive Roadmap that adjusts dynamically
+Emotion &amp; Confidence-Aware Interview AI
+Dynamic Employability Index â€” a measurable job readiness metric
+Government skill alignment (NSDC / PMKVY compatible)
+Competitor Gap
+Competitors like Coursera / Udemy offer courses only â€” no career-path integration
+LinkedIn Learning has no multilingual AI feedback
+InterviewBit / LeetCode has no holistic skill gap â†’ roadmap â†’ scoring loop
+No competitor offers emotion-aware + bias-monitored combined evaluation
+No existing platform produces a real-time, evolving Employability Score
+None align to regional government skilling frameworks
+3. Target Users &amp; Use Cases
+3.1  Primary User Segments
+Final-year college students (B.Tech / BCA / BSc) preparing for placement drives.
+Students from Tier-2 and Tier-3 cities with limited access to coaching or mentors.
+Early-career developers (0â€“2 years experience) looking to upskill or switch roles.
+Students targeting cloud/AWS, full-stack, data science, or DevOps career tracks.
+Government skilling programme participants (PMKVY / NSDC aligned).
+
+3.2  Illustrative Use Case
+A final-year CSE student wants to become an AWS Cloud Engineer. Without NEXURA, they watch random YouTube tutorials, fail 2â€“3 interviews due to skill gaps, and have no mentor to guide improvement. With NEXURA:
+They upload their resume and an AWS Cloud Engineer job description.
+The AI Skill Gap Analyzer identifies missing skills: IAM, EC2, VPC.
+A personalized 30/60-day AWS roadmap is generated automatically.
+They practice hands-on exercises and use the multilingual code debugger in Hindi.
+They sit AI mock interviews, receive emotion + confidence feedback, and improve their score from 52% â†’ 81%.
+Their Employability Index updates in real-time. They apply and successfully clear placement.
+4. Functional Requirements
+NEXURA is composed of six primary functional modules. Each module is described below with full detail on what it must do.
+
+4.1  Module 1: AI Skill Gap Analyzer
+This is the entry point and intelligence core of NEXURA. It performs a deep comparison between the user&apos;s current profile and their target role.
+
+4.1.1  Resume Ingestion
+The system must accept resume uploads in PDF and DOCX formats.
+It must extract and parse: contact details, education history, work experience, listed skills, projects, and certifications.
+Extracted data must be stored securely against the user&apos;s account.
+
+4.1.2  Job Description (JD) Ingestion
+Users must be able to paste a raw JD or upload a JD file.
+The system must extract: required technical skills, required soft skills, years of experience, role-specific keywords, and certifications required.
+
+4.1.3  Skill Gap Detection
+The AI engine must compare resume skills against JD requirements using semantic matching (not just keyword matching).
+It must classify identified gaps into: Technical Skills Gaps (e.g., IAM, EC2, DynamoDB), Soft Skills Gaps (e.g., communication, leadership), and Certification Gaps.
+It must produce a Readiness Score (0â€“100%) indicating overall match between the resume and the JD.
+A Skill Gap Visualization chart must be rendered, showing required skill level vs. current skill level across key competency areas.
+Gap analysis results must be stored and accessible from the user dashboard at any time.
+
+4.2  Module 2: Adaptive Learning Engine
+Once gaps are identified, the system automatically generates a structured, personalized learning plan.
+
+4.2.1  Roadmap Generation
+The system must generate either a 30-day or 60-day learning roadmap based on the identified skill gaps and the user&apos;s stated career goal.
+Roadmap must be broken into weekly milestones, with specific daily learning objectives.
+Each milestone must specify: topic to study, recommended resource type, estimated time, and a deliverable or mini-project.
+Roadmaps must be pre-built templates for common career tracks (AWS Cloud, Full-Stack, Data Science, DevOps) and customizable for edge cases.
+
+4.2.2  Daily Adaptive Scheduler
+The system must offer a daily scheduler showing the day&apos;s tasks.
+If a user completes tasks ahead of schedule or is progressing fast, the roadmap must accelerate or add advanced topics.
+If a user is falling behind or scoring poorly in practice, the system must simplify content and increase foundational exercises.
+All adaptations must be logged and explainable to the user.
+
+4.2.3  Performance-Based Updates
+After each assessment or practice session, the roadmap must be re-evaluated and updated if performance data warrants it.
+The system must display progress percentage for each milestone and the overall plan.
+
+4.2.4  Multilingual Mapping
+All roadmap content, instructions, and daily tasks must be available in English, Hindi, and at least five other regional Indian languages.
+Language preference must be set at onboarding and changeable at any time from user settings.
+
+4.3  Module 3: Multilingual Code Debug Explainer
+This module makes technical debugging accessible to students who are not fluent in English by explaining errors and concepts in their preferred language.
+
+4.3.1  Code Input
+Users must be able to paste code or upload a code file (Python, JavaScript, Java, C++, SQL supported at minimum).
+Users must be able to describe their problem in their preferred regional language.
+
+4.3.2  Error Explanation
+The AI must identify the error or bug in the submitted code.
+It must explain: what the error is, why it occurred (root cause), and how to fix it.
+All explanations must be delivered in the user&apos;s selected language (Hindi or regional language).
+Complex concepts must be simplified using analogies appropriate for beginner-to-intermediate developers.
+
+4.3.3  Hands-on Practice
+After explaining an error, the system must suggest a practice exercise related to the same concept.
+Practice submissions must be evaluated and feedback given in the user&apos;s language.
+4.4  Module 4: Emotion-Aware AI Mock Interview
+This module simulates a real job interview using voice-based AI, with feedback on both technical performance and behavioural communication quality.
+
+4.4.1  Interview Setup
+Users must be able to configure interview type: technical, HR, or combined.
+Interviews must be role-specific, drawing questions relevant to the target JD and identified skill gaps.
+Interview questions must be dynamically generated by the AI, not drawn from a static database only.
+
+4.4.2  Voice-Based Interaction
+The system must support voice input for answers (microphone-based recording).
+Audio must be transcribed in real-time to text for analysis.
+Users must also have the option to type answers if voice is unavailable.
+
+4.4.3  Emotion &amp; Confidence Detection
+The AI must analyze voice recordings for: confidence level, tone and clarity, pacing, filler word frequency (e.g., &apos;um&apos;, &apos;uh&apos;), and emotional state (calm, nervous, confident).
+Emotion analysis must NOT negatively bias scoring â€” it must only be used to provide constructive improvement feedback.
+Detected emotional state must be surfaced in the post-interview feedback report.
+
+4.4.4  AI Feedback &amp; Scoring
+Each answer must receive a score out of 10.
+The overall interview session must produce a composite score.
+Feedback must include: what was answered well, what was missing, and specific suggestions for improvement.
+Feedback must be delivered in the user&apos;s preferred language.
+
+4.4.5  Session Storage &amp; Review
+All interview sessions must be saved to the user&apos;s profile.
+Users must be able to replay sessions and review AI feedback at any time.
+Score progression across sessions must be visible in the Employability Index Dashboard.
+
+4.5  Module 5: Employability Index Dashboard
+This is the central intelligence output layer â€” a live, evolving score that reflects the user&apos;s overall job readiness at any point in time.
+
+4.5.1  Employability Index Score
+The system must compute a composite Employability Index Score (0â€“100 or equivalent scale) for each user.
+The score must be computed from: Skill Gap Readiness Score, Adaptive Learning Progress (%), Mock Interview performance history, Hands-on Practice completion, and Code Debug/Assessment performance.
+Each component&apos;s weight in the composite score must be documented and transparent to the user.
+
+4.5.2  Real-Time Dashboard
+The dashboard must display: current Employability Index Score, Career Readiness Score (percentage), identified Skill Gaps with priority ranking, recommended next actions, and progress graph over time.
+The Career Readiness Score and Skill Gaps must be visible at a glance on the main dashboard screen.
+
+4.5.3  Progress Tracking
+The system must show a time-series progress graph of the Employability Index Score over the past sessions.
+Users must be able to see which module improved their score and by how much.
+
+4.5.4  Next-Step Recommendations
+Based on the current score and identified gaps, the system must automatically generate a list of the 3â€“5 most impactful next steps the user should take.
+Recommendations must be actionable and specific (not generic), e.g., &quot;Complete the AWS IAM hands-on lab&quot; not &quot;Study cloud.&quot;
+
+4.6  Module 6: Responsible AI Bias Monitor
+NEXURA is committed to fair, transparent, and unbiased AI evaluation. This module ensures that no user is disadvantaged by background, language, accent, or demographic factors.
+
+4.6.1  Fair Evaluation System
+AI scoring logic must be audited to ensure it does not correlate with accent, gender, socioeconomic indicators, or regional language of the user.
+Mock interview scoring must be calibrated separately from emotion/confidence detection â€” emotional state must not lower technical scores.
+
+4.6.2  Transparent Scoring Logic
+Every score the system produces must include a human-readable explanation of how it was calculated.
+Users must be able to see the breakdown of any composite score in plain language.
+
+4.6.3  Bias Monitoring &amp; Alerts
+The system must log evaluation results across user segments and flag statistical anomalies that may indicate bias.
+Administrators must receive alerts if bias indicators exceed defined thresholds.
+A bias audit log must be maintained and reviewable.
+5. End-to-End Process Flow
+NEXURA&apos;s process is organized into five sequential layers, forming a continuous feedback loop:
+
+Layer 1: User Input Layer
+User provides: Resume (PDF/DOCX), Job Description (text or file), Preferred Language, Career Goal.
+All inputs are stored securely and linked to the user&apos;s profile.
+
+Layer 2: AI Skill Gap Analysis Engine
+Resume-JD Matching: semantic comparison of resume and JD skills.
+Technical Skills gap identification.
+Soft Skills gap identification.
+Readiness Score computation (0â€“100%).
+
+Layer 3: Adaptive Learning Engine
+30/60-Day Roadmap generation based on gap analysis.
+Multilingual content mapping for all materials.
+Daily Scheduler with adaptive task sequencing.
+Performance-based roadmap updates.
+
+Layer 4: Practice &amp; Code Intelligence Layer
+Hands-on Practice: coding exercises, quizzes, projects.
+Real-Time Code Debug with error explanation in regional languages.
+Regional Language Explanation for all content.
+Multilingual Mapping ensuring full accessibility.
+
+Layer 5: AI Evaluation Engine â†’ Employability Intelligence Output
+Voice-Based Mock Interview with real-time transcription.
+Emotion Detection and confidence analysis.
+Bias-Aware Scoring ensuring fair evaluation.
+Output: Employability Index Score, Progress Graph, Next-Step Recommendations.
+Feedback loop back to Adaptive Learning Engine for continuous improvement.
+6. User Interface &amp; UX Requirements
+Based on the wireframes presented in the proposal, the following UI screens must be built:
+
+6.1  Dashboard (Home Screen)
+Display Career Readiness Score prominently (e.g., &quot;62%&quot;).
+Show Skill Gaps list with specific technologies identified (e.g., AWS Lambda, DynamoDB).
+Show Recommended Roadmap Timeline in a weekly card layout (Week 1: AWS Lambda, Week 2: DynamoDB, etc.).
+Quick-access buttons: Start Mock Interview, View Roadmap, Upload New JD.
+
+6.2  AI Mock Interview Screen
+Display current question prominently.
+Provide a Record Answer button for voice input.
+Show AI Feedback field below the question (populated after answer submission).
+Display running Score (e.g., &quot;7.5/10&quot;) for each answer.
+
+6.3  Skill Assessment Screen
+Render Multiple Choice Questions with radio button answer selection.
+Show Submit Answer button.
+Display Skill Gap Visualization as a bar chart (Required vs. Current level per skill).
+Skills shown on chart must match those identified by the AI Skill Gap Analyzer.
+
+6.4  Skill Gap Visualization Chart
+Dual-bar chart: Required Skill Level (gold) vs. Current Skill Level (grey/dark) per competency.
+Skills on X-axis must include at minimum: AWS Lambda, DynamoDB, Machine Learning, Python.
+Chart must update dynamically as the user completes modules.
+
+6.5  General UX Principles
+Mobile-first responsive design (React.js / Next.js).
+Language selector must be accessible from every screen.
+All loading states, errors, and empty states must be handled gracefully.
+WCAG 2.1 AA accessibility compliance required.
+Dark mode and light mode must be supported.
+7. Technical Architecture Requirements
+NEXURA is built on a serverless, scalable AWS infrastructure. The following components must be implemented:
+
+7.1  Frontend
+Framework: React.js + Next.js
+Styling: Tailwind CSS
+The frontend must be a single-page application (SPA) with client-side routing.
+It must communicate exclusively with backend services via API Gateway endpoints.
+Static assets must be served via AWS CloudFront CDN for low-latency delivery across India.
+
+7.2  Backend &amp; APIs
+Primary backend language: Python with FastAPI framework.
+All API endpoints must be serverless, deployed via AWS Lambda.
+API routing and management must be handled by Amazon API Gateway.
+The backend must expose a RESTful AI Inference API consumed by the frontend.
+
+7.3  Authentication
+User authentication must be implemented using Python + FastAPI with JWT-based session management.
+Secure login, registration, and password reset flows must be implemented.
+OAuth2 social login (Google) is desirable but not mandatory for MVP.
+
+7.4  AI &amp; Machine Learning
+Core AI inference must run via Python + FastAPI + AWS Lambda.
+Large Language Model (LLM) calls must be made via an AI Inference API (compatible with Amazon Bedrock or equivalent LLM provider APIs).
+Generative AI must power: Skill Gap Analysis, Roadmap Generation, Code Debug Explanation, Interview Question Generation, and Answer Evaluation.
+Vector embeddings must be used for semantic skill matching (resume vs. JD).
+
+7.5  Vector Search &amp; Database
+Vector database: Amazon OpenSearch Service with Semantic Index for similarity search.
+Alternative or complementary: FAISS or Pinecone for embedding storage and retrieval.
+Relational / document data: Amazon DynamoDB (NoSQL) for user profiles, sessions, progress data, and roadmaps.
+Object storage: Amazon S3 for resume uploads, JD files, audio recordings, and static assets.
+
+7.6  Monitoring &amp; Analytics
+Application performance monitoring: AWS CloudWatch for logs, metrics, and alarms.
+Infrastructure monitoring: Grafana dashboards connected to CloudWatch metrics.
+Analytics: Amazon QuickSight for usage analytics and admin reporting.
+All error events must be logged with structured metadata for debugging.
+
+7.7  Security Requirements
+All data in transit must be encrypted using TLS 1.2 or higher.
+All data at rest (S3, DynamoDB) must be encrypted.
+AWS IAM roles must follow least-privilege principle for all Lambda functions.
+API Gateway must enforce rate limiting and API key authentication for all endpoints.
+No personally identifiable information (PII) may be logged in plain text.
+8. Non-Functional Requirements
+8.1  Performance
+Skill Gap Analysis must return results within 10 seconds for a standard resume and JD.
+Roadmap generation must complete within 15 seconds.
+Code debug explanation must return within 5 seconds.
+Dashboard must load in under 2 seconds on a 4G connection.
+
+8.2  Scalability
+The serverless architecture must auto-scale to handle usage spikes (e.g., placement season).
+The system must support at least 1,000 concurrent users without performance degradation at launch.
+The infrastructure must scale horizontally to 10,000+ users without architectural changes.
+
+8.3  Availability
+Target uptime: 99.5% or higher.
+Planned maintenance windows must not exceed 2 hours per month and must be communicated in advance.
+
+8.4  Data Privacy &amp; Compliance
+User data (resumes, interview recordings) must be stored with user consent only.
+Users must be able to delete their account and all associated data (GDPR / IT Act compliance).
+Resume and audio data must not be used for model training without explicit user consent.
+
+8.5  Accessibility &amp; Inclusivity
+Platform must support multilingual content in: English, Hindi, Tamil, Telugu, Kannada, Bengali, Marathi (minimum).
+WCAG 2.1 AA compliance across all UI screens.
+The platform must be usable on low-end Android devices and slow mobile connections.
+9. Implementation Cost Estimates
+All costs are estimated operational costs for running NEXURA on serverless AWS cloud services. Costs may vary significantly if hosted on dedicated servers or private cloud.
+
+9.1  Cost Breakdown by Component
+Cost Category
+Component
+Estimated Monthly Cost (INR)
+Cloud Infrastructure
+Object Storage â€” S3 (e.g., 50 GB)
+â‚¹100 â€“ â‚¹250/month
+Cloud Infrastructure
+Compute / Serverless â€” AWS Lambda
+â‚¹0 â€“ â‚¹500+/month
+Cloud Infrastructure
+Serverless (per million requests)
+â‚¹3.50 per million (~â‚¹200/month)
+Cloud Infrastructure
+Database â€” DynamoDB / NoSQL
+â‚¹0 â€“ â‚¹1,000/month
+Cloud Infrastructure
+CDN â€” AWS CloudFront
+â‚¹0 â€“ â‚¹1,500/month
+AI &amp; LLM Usage
+Generative AI calls (LLM inference)
+â‚¹500 â€“ â‚¹2,000/month
+AI &amp; LLM Usage
+Based on ~100 daily AI interactions
+Moderate usage baseline
+Monitoring &amp; Logging
+CloudWatch / Grafana monitoring
+â‚¹100 â€“ â‚¹500/month
+
+9.2  Total Monthly Cost by Usage Tier
+Usage Tier
+Estimated Monthly Spend
+Notes
+Basic (Minimum Usage)
+â‚¹500 â€“ â‚¹1,500 / month
+Serverless free tier
+Moderate (Active Project)
+â‚¹1,500 â€“ â‚¹4,000 / month
+Active development
+Growth Stage (Higher Traffic)
+â‚¹4,000 â€“ â‚¹8,000+ / month
+Scale &amp; growth phase
+
+Note: These are estimated operational costs for running Nexura on serverless cloud services. If hosted on dedicated servers or private cloud, costs could vary significantly.
+10. Acceptance Criteria &amp; Definition of Done
+The following criteria must be met for NEXURA to be considered feature-complete for its MVP launch:
+
+AI Skill Gap Analyzer
+Must pass before launch
+Resume + JD â†’ Readiness Score generated within 10s
+Skill gaps categorized into Technical, Soft Skills, Certifications
+Skill Gap Visualization chart rendered correctly
+Semantic matching (not just keyword) verified
+Adaptive Learning Engine
+Must pass before launch
+30-day and 60-day roadmaps generated for at least 5 career tracks
+Roadmap adapts when user performance changes
+Content available in English + Hindi minimum
+Daily scheduler renders correct tasks per day
+Multilingual Code Debugger
+Must pass before launch
+Accepts Python, JS, Java, C++ code input
+Error explanation delivered in Hindi correctly
+Explanation simplifies concept with analogy
+Follow-up practice question generated
+Emotion-Aware Mock Interview
+Must pass before launch
+Voice recording captured and transcribed
+Emotion/confidence analysis returned in feedback
+Per-answer score (out of 10) calculated
+Session saved and reviewable from dashboard
+Employability Index Dashboard
+Must pass before launch
+Composite Employability Score computed and displayed
+Progress graph shows score over time
+Next-step recommendations are specific and actionable
+Score breakdown visible to user
+Responsible AI Bias Monitor
+Must pass before launch
+Scoring logic explanation available per score
+Bias audit log maintained
+Admin alerts configured for anomaly thresholds
+Emotion score not negatively impacting technical score
+11. Suggested Development Roadmap
+Phase 1 â€” Foundation (Weeks 1â€“4)
+User authentication and profile management
+Resume and JD upload + parsing pipeline
+AI Skill Gap Analyzer (core NLP + LLM integration)
+Basic dashboard with Readiness Score display
+
+Phase 2 â€” Learning Engine (Weeks 5â€“8)
+30/60-day roadmap generation
+Daily scheduler with adaptive logic
+Multilingual content layer (Hindi + 2 regional languages)
+Hands-on practice module (coding exercises)
+
+Phase 3 â€” Interview &amp; Evaluation (Weeks 9â€“12)
+Voice-based Mock Interview module
+Emotion detection and confidence analysis integration
+Multilingual Code Debug Explainer
+Bias Monitor and transparent scoring logic
+
+Phase 4 â€” Intelligence Output &amp; Polish (Weeks 13â€“16)
+Full Employability Index Dashboard with progress graph
+Next-step recommendations engine
+CloudWatch + Grafana monitoring setup
+Security audit, penetration testing, accessibility audit
+Beta testing with real Tier-2/3 college students
+End of Product Requirements Document
+NEXURA â€” From Learning to Earning
+Team: Divas of AI  |  Lead: Akshaya M  |  AWS AI for Bharat Hackathon

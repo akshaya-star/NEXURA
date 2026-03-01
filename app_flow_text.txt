@@ -1,0 +1,1041 @@
+﻿NEXURA
+App Flow Document
+Complete User Journey â€” From First Open to Mission Accomplished
+This document maps every single screen, tap, input, decision, and system response a user encounters throughout the entire NEXURA experience â€” from the moment they download the app to the moment they land a job. It is the authoritative reference for designers, developers, and product managers building NEXURA.
+Phase
+Name
+Screens Covered
+Phase 1
+Discovery &amp; Landing
+App Store â†’ Splash â†’ Value Prop
+Phase 2
+Registration &amp; Onboarding
+Sign Up â†’ Profile Setup â†’ Language
+Phase 3
+Input &amp; Analysis
+Resume Upload â†’ JD Upload â†’ Skill Gap Analysis
+Phase 4
+Roadmap &amp; Learning
+Roadmap View â†’ Daily Tasks â†’ Practice
+Phase 5
+Code Debug
+Code Input â†’ Error Explained â†’ Practice Fix
+Phase 6
+Mock Interview
+Interview Setup â†’ Recording â†’ AI Feedback
+Phase 7
+Dashboard &amp; Score
+Employability Index â†’ Progress â†’ Recommendations
+Phase 8
+Iteration &amp; Return
+Notifications â†’ Re-entry â†’ Ongoing Loop
+How to read this document: 
+Each phase begins with a Phase Banner, followed by screen-by-screen breakdowns. Every screen shows a Step Table (User Action â†’ System Response). Decision Points show branching paths. Screen Boxes summarise the UI elements visible to the user at that moment.
+PHASE 1: DISCOVERY &amp; LANDING
+App Store â†’ Splash Screen â†’ Welcome â†’ Value Proposition
+1.1  App Store / Web Landing Page
+The user&apos;s very first interaction with NEXURA happens before they even open the app. This is the acquisition touchpoint.
+#
+User Action
+System Response / What Happens
+1
+User searches &apos;career prep&apos;, &apos;job ready&apos;, &apos;placement help&apos;, or &apos;NEXURA&apos; on Play Store / App Store / browser
+Search results surface NEXURA listing with title &apos;NEXURA â€” From Learning to Earning&apos;, 4.8-star rating, and key screenshots
+2
+User reads the app description, reviews screenshots of Skill Gap Analyzer and Employability Score
+App store page displays: feature highlights, multilingual support badge, &apos;Trusted by 10,000+ students&apos; social proof
+3
+User taps &apos;Install&apos; (mobile) or &apos;Get Started Free&apos; (web)
+Download begins / browser redirects to nexura.ai. Install progress bar shown.
+4
+Installation completes
+App icon appears on home screen. Push notification permission is NOT asked yet â€” saved for later.
+1.2  Splash Screen
+Shown for 2â€“3 seconds on first launch while the app initialises.
+Splash Screen
+SCREEN: Splash
+Full-screen NEXURA logo centred on dark background
+Tagline fades in: &apos;From Learning to Earning&apos;
+Animated loading indicator (subtle ring)
+App version shown bottom-right (e.g., v1.0.0)
+#
+User Action
+System Response / What Happens
+1
+App launches for the first time
+Splash screen renders. App checks: (a) is user already logged in? (b) has onboarding been completed?
+2
+System checks authentication state
+If returning logged-in user â†’ skip to Dashboard (Phase 7). If new user â†’ proceed to Welcome Screen.
+1.3  Welcome Screen
+First screen a brand-new user sees after the splash.
+Welcome Screen
+SCREEN: Welcome
+Hero illustration: student at laptop with upward career trajectory arrow
+Headline: &apos;Your AI-Powered Career Coach&apos;
+Sub-headline: &apos;Resume â†’ Skill Gap â†’ Roadmap â†’ Interview â†’ Job&apos;
+CTA Button (primary): &apos;Get Started â€” It&apos;s Free&apos;
+CTA Link (secondary): &apos;Already have an account? Log In&apos;
+Language selector: small globe icon top-right showing 6 language options
+#
+User Action
+System Response / What Happens
+1
+User reads welcome screen
+All text and illustrations are rendered in the device&apos;s default language (detected automatically). English is default.
+2
+User optionally taps language globe icon
+Language picker dropdown opens with options: English, Hindi, Tamil, Telugu, Kannada, Bengali, Marathi. User selects preferred language. All on-screen text immediately re-renders in chosen language.
+3
+User taps &apos;Get Started â€” It&apos;s Free&apos;
+App navigates to Registration Screen (Phase 2).
+4
+Returning user taps &apos;Already have an account? Log In&apos;
+App navigates to Login Screen (Phase 2.4).
+PHASE 2: REGISTRATION &amp; ONBOARDING
+Sign Up â†’ Verify Email â†’ Profile Setup â†’ Career Goal â†’ Language â†’ Tour
+2.1  Registration Screen
+Registration
+SCREEN: Sign Up
+Form fields: Full Name, Email Address, Password (with show/hide toggle), Confirm Password
+Social sign-up buttons: &apos;Continue with Google&apos;, &apos;Continue with Apple&apos;
+Checkbox: &apos;I agree to Terms of Service and Privacy Policy&apos; (mandatory)
+CTA: &apos;Create My Account&apos;
+Progress indicator: Step 1 of 4 (shown at top)
+#
+User Action
+System Response / What Happens
+1
+User types Full Name into name field
+Field validates: min 2 characters, no special characters. Green tick appears when valid.
+2
+User types Email Address
+Field validates format in real-time. If email already registered, shows &apos;Account exists â€” Log In?&apos; inline.
+3
+User types Password
+Password strength meter appears below field: Weak / Fair / Strong / Very Strong. Minimum 8 characters enforced.
+4
+User types Confirm Password
+Field checks match in real-time. Shows red cross if mismatch, green tick if match.
+5
+User ticks Terms &amp; Privacy checkbox
+Checkbox fills. &apos;Create My Account&apos; button becomes active (was greyed out before).
+6
+User taps &apos;Create My Account&apos;
+System creates account. Loading spinner on button. Success â†’ navigate to Email Verification screen. Failure â†’ show specific error message inline.
+7
+Alternative: User taps &apos;Continue with Google&apos;
+Google OAuth2 popup opens. On success, account created with Google profile data. Skip to Step 2.3 (Profile Setup) directly.
+DECISION POINT  
+Did email verification succeed?
+YES  â†’  Navigate to Profile Setup (Step 2.3)
+NO  â†’  Show &apos;Resend email&apos; option + error message inline
+2.2  Email Verification Screen
+Email Verification
+SCREEN: Verify
+Illustration: envelope with checkmark
+Message: &apos;We sent a 6-digit code to [email]&apos;
+6-box OTP input field (auto-advances between boxes)
+Resend Code link (disabled for 60 seconds, countdown shown)
+&apos;Change Email&apos; link (goes back to registration)
+#
+User Action
+System Response / What Happens
+1
+User opens email client and finds NEXURA verification email
+Email contains 6-digit OTP code valid for 10 minutes.
+2
+User enters 6-digit OTP into input boxes (one digit per box)
+Each box auto-advances cursor to the next box after a digit is entered. Paste support: if user pastes &apos;123456&apos; it fills all 6 boxes instantly.
+3
+System validates OTP automatically when 6th digit is entered
+If valid: green tick animation, navigate to Profile Setup. If invalid: boxes shake, show &apos;Incorrect code&apos; error, fields clear for retry.
+4
+User taps &apos;Resend Code&apos; (after 60-second cooldown)
+New OTP sent to email. Countdown resets to 60 seconds. Toast notification: &apos;New code sent!&apos;
+2.3  Profile Setup (Step 1 of 4: Personal Info)
+Profile Setup â€” Personal
+SCREEN: Profile Step 1
+Progress bar: Step 1 of 4
+Fields: College/University Name, Degree (dropdown: B.Tech, BCA, BSc, MBA, Other)
+Field: Year of Study (1st / 2nd / 3rd / Final Year / Graduate)
+Field: City (text, autocomplete)
+Field: State (dropdown, all Indian states listed)
+Skip link: &apos;I&apos;ll fill this later&apos;
+#
+User Action
+System Response / What Happens
+1
+User types college name
+Autocomplete suggests matching institution names as user types (sourced from AICTE/UGC list).
+2
+User selects Degree from dropdown
+Dropdown expands with degree options. Selection confirmed with tick.
+3
+User selects Year of Study
+Radio button / segmented selector. Selection highlighted.
+4
+User types city, selects state
+City autocomplete narrows to cities in selected state.
+5
+User taps &apos;Next&apos;
+Form validates. All fields filled â†’ navigate to Career Goal Setup. Missing optional fields â†’ proceed anyway with warning toast.
+2.4  Profile Setup (Step 2 of 4: Career Goal)
+Profile Setup â€” Career Goal
+SCREEN: Profile Step 2
+Headline: &apos;What&apos;s your dream job?&apos;
+Career track cards (tap to select): AWS Cloud Engineer, Full-Stack Developer, Data Scientist, DevOps Engineer, Python Developer, Machine Learning Engineer, Other (custom text)
+User can select multiple tracks (shown as multi-select cards with checkmarks)
+&apos;Other&apos; option opens free-text field
+#
+User Action
+System Response / What Happens
+1
+User views career track cards
+Cards show role title, average salary range, and top 3 required skills as small tags.
+2
+User taps one or more career track cards
+Card border highlights in NEXURA blue. Checkmark appears top-right of card. Multiple selections allowed.
+3
+User taps &apos;Other&apos; card
+Free-text input field slides open. User types custom career goal (e.g., &apos;Blockchain Developer&apos;).
+4
+User taps &apos;Next&apos;
+Selected career goals saved to profile. Navigate to Language Preference screen.
+2.5  Profile Setup (Step 3 of 4: Language Preference)
+Profile Setup â€” Language
+SCREEN: Profile Step 3
+Headline: &apos;NEXURA speaks your language&apos;
+Language grid: English, Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, Other
+Each card shows language name in both English and native script
+Primary Language selector (radio â€” choose one)
+Secondary Language selector (optional â€” tick additional)
+Preview text: shows a sample explanation in selected language
+#
+User Action
+System Response / What Happens
+1
+User taps a language card for Primary Language
+Card highlights. Sample explanation text below the grid immediately re-renders in the selected language, so user can preview.
+2
+User optionally selects secondary languages
+Secondary selections shown with lighter highlight. Explanations will fall back to secondary then English if primary translation unavailable.
+3
+User taps &apos;Next&apos;
+Language preference saved. All subsequent content served in user&apos;s primary language. Navigate to Notification Preferences.
+2.6  Profile Setup (Step 4 of 4: Notification Preferences)
+Profile Setup â€” Notifications
+SCREEN: Profile Step 4
+Headline: &apos;Stay on track with smart reminders&apos;
+Toggle switches (all ON by default): Daily Learning Reminder, Roadmap Milestone Alerts, Interview Practice Reminders, Weekly Progress Summary
+Time picker: &apos;Remind me at [time]&apos; (default 8:00 AM)
+&apos;Allow notifications&apos; OS permission request triggered here
+#
+User Action
+System Response / What Happens
+1
+OS notification permission popup appears
+User sees native OS dialog: &apos;NEXURA would like to send notifications&apos;. User taps Allow or Deny.
+2
+User taps Allow
+Permission granted. Toggle switches become fully interactive. User can customise which notifications to receive.
+3
+User taps Deny
+Toggles shown as disabled. Small note: &apos;Enable in Settings to get reminders.&apos; User can still proceed.
+4
+User sets preferred reminder time using time picker
+Time picker wheel opens. User scrolls to preferred time. Confirm tapped.
+5
+User taps &apos;Finish Setup&apos;
+Profile saved. Confetti animation plays. Navigate to App Tour screen.
+2.7  Quick App Tour (Optional Swipeable)
+#
+User Action
+System Response / What Happens
+1
+Tour card 1 of 4 appears automatically
+Shows: &apos;Upload your resume &amp; a job description â€” NEXURA finds the gaps in seconds&apos;
+2
+User swipes left to Tour card 2
+Shows: &apos;Get a personal 30/60-day roadmap that adapts as you grow&apos;
+3
+User swipes left to Tour card 3
+Shows: &apos;Practice mock interviews with AI â€” get emotion &amp; confidence feedback&apos;
+4
+User swipes left to Tour card 4
+Shows: &apos;Track your Employability Index Score â€” know exactly how job-ready you are&apos;
+5
+User taps &apos;Let&apos;s Go!&apos; on Tour card 4 OR taps &apos;Skip&apos; on any card
+Navigate to the Home Dashboard. First-time empty state shown.
+PHASE 3: INPUT &amp; ANALYSIS
+Resume Upload â†’ JD Upload â†’ Skill Gap Analysis â†’ Results
+3.1  Home Dashboard â€” Empty State (First Time)
+The very first time a user lands on the Home Dashboard, it is in an empty/onboarding state with a clear call to action.
+Dashboard â€” Empty
+SCREEN: Dashboard (Empty)
+Welcome banner: &apos;Hi [Name], let&apos;s build your career roadmap!&apos;
+Large illustrated CTA card: &apos;Start by uploading your Resume &amp; Job Description&apos;
+Progress indicator: &apos;0% complete â€” 3 steps to your first Employability Score&apos;
+Bottom navigation bar: Home | Roadmap | Practice | Interview | Profile
+#
+User Action
+System Response / What Happens
+1
+User sees empty dashboard for the first time
+Animated pulse on the &apos;Upload Resume &amp; JD&apos; CTA card to draw attention.
+2
+User taps the &apos;Upload Resume &amp; JD&apos; card
+Navigate to Resume Upload screen (Step 3.2).
+3.2  Resume Upload Screen
+Resume Upload
+SCREEN: Resume Upload
+Header: &apos;Step 1 of 2: Upload Your Resume&apos;
+Upload area: large dashed rectangle with cloud-upload icon and text &apos;Tap to upload or drag &amp; drop&apos;
+Supported formats displayed: PDF, DOCX (max 5MB)
+Alternative: &apos;Build your resume here&apos; link (opens inline resume builder)
+Previously uploaded resume shown if exists (thumbnail + filename + date)
+#
+User Action
+System Response / What Happens
+1
+User taps the upload area
+File picker opens. User sees their device&apos;s file browser (Downloads, Google Drive, etc.).
+2
+User selects a PDF or DOCX resume file
+File picker closes. Upload progress bar fills (0â€“100%). File thumbnail shown in upload area.
+3
+Upload completes successfully
+Green tick appears. File name, size, and &apos;Uploaded just now&apos; label shown. &apos;Continue to Job Description&apos; button becomes active.
+4
+User uploads unsupported file type (e.g., .jpg)
+Error toast: &apos;Unsupported format. Please upload PDF or DOCX.&apos; Upload area resets.
+5
+User uploads file over 5MB
+Error toast: &apos;File too large. Max size is 5MB.&apos; Suggestion: &apos;Try compressing your PDF.&apos;
+6
+User taps &apos;Continue to Job Description&apos;
+Navigate to Job Description Upload screen (Step 3.3).
+Alternative Path: 
+If user taps &apos;Build your resume here&apos; â€” an inline resume builder form opens with fields for each section (Education, Experience, Skills, Projects). On completion it generates a PDF and auto-fills the upload field.
+3.3  Job Description (JD) Upload Screen
+JD Upload
+SCREEN: JD Upload
+Header: &apos;Step 2 of 2: Add the Job Description&apos;
+Tab switcher: &apos;Paste Text&apos; (default) | &apos;Upload File&apos;
+&apos;Paste Text&apos; tab: large multi-line text area with placeholder: &apos;Paste the full job description here...&apos;
+&apos;Upload File&apos; tab: same file upload widget as resume (PDF/DOCX)
+Character counter below text area (e.g., 1,240 / 5,000 characters)
+Example JD link: &apos;See an example JD&apos; opens sample in modal
+CTA: &apos;Analyse My Skills&apos;
+#
+User Action
+System Response / What Happens
+1
+User selects &apos;Paste Text&apos; tab (default)
+Text area is active and ready for input.
+2
+User copies a job description from LinkedIn, Naukri, or any site and pastes it into the text area
+Text fills the area. Character counter updates in real-time.
+3
+User optionally switches to &apos;Upload File&apos; tab
+File upload widget shown. User uploads JD as PDF/DOCX using same flow as resume upload.
+4
+User taps &apos;Analyse My Skills&apos;
+System validates: resume present AND JD present. If both valid â†’ navigate to Analysis Loading screen (Step 3.4).
+5
+User taps &apos;Analyse&apos; with no JD entered
+CTA remains disabled. Inline message: &apos;Please paste or upload a Job Description to continue.&apos;
+3.4  Analysis Loading Screen
+Analysing...
+SCREEN: AI Analysis Loading
+Full-screen animated loading state
+NEXURA logo pulses gently
+Animated progress steps shown sequentially: (1) Parsing your resume... âœ“, (2) Extracting job requirements... âœ“, (3) Running skill comparison..., (4) Calculating readiness score...
+Estimated time: &apos;This takes about 8â€“12 seconds&apos;
+Motivational micro-copy changes every 3 seconds: &apos;Finding your hidden strengths...&apos;, &apos;Mapping your career gap...&apos;, &apos;Building your profile...&apos;
+#
+User Action
+System Response / What Happens
+1
+System parses uploaded resume via NLP pipeline
+Extracts: Name, Email, Education, Work Experience, Listed Skills, Projects, Certifications.
+2
+System parses JD text/file
+Extracts: Required Technical Skills, Required Soft Skills, Experience Level, Certifications Needed, Role Keywords.
+3
+AI performs semantic skill matching
+Uses vector embeddings and LLM inference to compare resume skills against JD requirements. Not just keyword match â€” understands &apos;AWS S3&apos; as equivalent to &apos;Amazon Simple Storage Service&apos;.
+4
+System computes Readiness Score (0â€“100%)
+Weighted formula: Technical Skills Match (60%) + Soft Skills Match (25%) + Certification Match (15%).
+5
+Analysis complete (~10 seconds)
+Navigate to Skill Gap Results screen (Step 3.5).
+6
+Analysis fails (network error / parsing failure)
+Error screen shown with: &apos;Something went wrong. We couldn&apos;t analyse your files.&apos; Retry button. Option to contact support.
+3.5  Skill Gap Analysis Results Screen
+Skill Gap Results
+SCREEN: Analysis Results
+Large circular progress indicator: Readiness Score (e.g., &apos;62%&apos;) in centre with animated fill
+Score label: &apos;Your Career Readiness Score&apos;
+&apos;Identified Gaps&apos; section with three tabs: Technical Skills | Soft Skills | Certifications
+Technical Skills tab (default): list of missing skills with priority badge (High / Medium / Low)
+Bar chart: Required Skill Level (gold bar) vs Current Skill Level (grey bar) for each key competency
+&apos;Your Strengths&apos; section: skills already matched shown with green ticks
+CTA button: &apos;Build My Roadmap â†’&apos;
+Secondary link: &apos;Re-upload files&apos;
+#
+User Action
+System Response / What Happens
+1
+Readiness Score circle animates from 0% to user&apos;s score on screen load
+Counter ticks up smoothly over 1.5 seconds. Score colour: &lt; 40% Red, 40â€“70% Amber, &gt; 70% Green.
+2
+User reads their Technical Skills gaps list
+Gaps listed with: skill name, gap severity badge (High Priority shown in red, Medium in amber, Low in green).
+3
+User taps a gap item (e.g., &apos;AWS IAM â€” High Priority&apos;)
+Expandable detail card opens below: what the skill is, why it matters for this role, estimated learning time (e.g., &apos;~4 hours&apos;).
+4
+User taps &apos;Soft Skills&apos; tab
+View switches to soft skills gaps (e.g., Communication, Problem Solving, Leadership).
+5
+User taps &apos;Certifications&apos; tab
+View switches to certification gaps (e.g., &apos;AWS Certified Solutions Architect â€” not detected on resume&apos;).
+6
+User scrolls down to bar chart
+Chart shows side-by-side comparison. User can tap each bar to see exact numbers.
+7
+User scrolls to &apos;Your Strengths&apos; section
+Green-ticked list of skills already matched: e.g., Python, SQL, REST APIs. Positive reinforcement.
+8
+User taps &apos;Build My Roadmap â†’&apos;
+Navigate to Roadmap Generation screen (Phase 4, Step 4.1).
+PHASE 4: ROADMAP &amp; LEARNING
+Roadmap Configuration â†’ Generation â†’ Daily Tasks â†’ Hands-on Practice â†’ Progress Tracking
+4.1  Roadmap Configuration Screen
+Roadmap Config
+SCREEN: Roadmap Setup
+Headline: &apos;Let&apos;s build your personalised plan&apos;
+Plan duration selector: &apos;30 Days&apos; | &apos;60 Days&apos; (tap to choose)
+Daily commitment slider: 30 min / 1 hour / 2 hours / 3+ hours
+Preferred learning style (optional): Video | Reading | Hands-on Practice | Mix
+&apos;Generate My Roadmap&apos; CTA button
+Summary card shows: &apos;Your plan will cover X topics across Y weeks&apos;
+#
+User Action
+System Response / What Happens
+1
+User selects plan duration: 30 or 60 days
+Selection highlights. Summary card updates: 30-day plan = ~6 topics per week. 60-day plan = ~3 topics per week with deeper coverage.
+2
+User adjusts daily commitment slider
+Summary card updates estimated topics covered based on time commitment.
+3
+User selects learning style preference
+Preference saved. NEXURA will prioritise resources of this type (e.g., Hands-on = more labs, Video = more tutorials).
+4
+User taps &apos;Generate My Roadmap&apos;
+Loading animation (3â€“5 seconds). LLM generates a bespoke roadmap. Navigate to Roadmap View screen (Step 4.2).
+4.2  Roadmap View Screen (Main Roadmap)
+My Roadmap
+SCREEN: Roadmap View
+Header: &apos;Your 30-Day AWS Cloud Roadmap&apos;
+Timeline view: vertical scrollable list of weeks
+Each week shows: Week number, Week title (e.g., &apos;Week 1: Cloud Foundations&apos;), number of tasks, completion percentage
+Tapping a week expands it to show daily tasks
+Current day highlighted with a pulsing dot
+Overall progress bar at top (e.g., &apos;Day 4 of 30 â€” 13% complete&apos;)
+Floating action button: &apos;Start Today&apos;s Tasks&apos;
+#
+User Action
+System Response / What Happens
+1
+User lands on Roadmap View
+Today&apos;s date is highlighted. Completed days shown with green tick. Future days shown in grey.
+2
+User taps a week to expand it
+Week card expands with smooth animation showing 5â€“7 daily tasks for that week.
+3
+User taps a specific day task (e.g., &apos;Day 3: Learn AWS S3 Basics&apos;)
+Navigate to Daily Task Detail screen (Step 4.3).
+4
+User taps &apos;Start Today&apos;s Tasks&apos; FAB
+Directly navigates to today&apos;s first incomplete task in Task Detail screen.
+5
+User taps the settings icon (top right)
+Roadmap settings open: option to switch 30 â†’ 60 day plan, change daily commitment, regenerate roadmap with updated JD.
+4.3  Daily Task Detail Screen
+Daily Task
+SCREEN: Daily Task Detail
+Task title (e.g., &apos;Day 3, Task 1: Amazon S3 â€” Core Concepts&apos;)
+Task type badge: Video | Reading | Hands-on Lab | Quiz
+Estimated time (e.g., &apos;45 minutes&apos;)
+Content area: either embedded video, article text, or lab instructions (served in user&apos;s preferred language)
+Progress tracker: Task 1 of 3 for today
+&apos;Mark as Complete&apos; button at bottom
+&apos;Take a Note&apos; icon (saves personal note to this task)
+&apos;Ask AI&apos; button â€” opens contextual Q&amp;A for this topic
+#
+User Action
+System Response / What Happens
+1
+User reads/watches/follows the task content
+Content rendered in user&apos;s preferred language. Hindi explanations shown where technical terms are complex.
+2
+User taps &apos;Ask AI&apos; during a task
+A chat-style AI panel slides up from the bottom. User can ask questions like &apos;Explain S3 buckets in simple terms&apos; or &apos;What is the difference between S3 and EBS?&apos; AI responds in user&apos;s preferred language.
+3
+User types a question to Ask AI and taps Send
+AI response streams in word-by-word (typewriter effect). Response in user&apos;s chosen language.
+4
+User taps &apos;Take a Note&apos; icon
+A note input drawer slides up. User types a personal note. Note saved to this task and accessible later from Profile â†’ My Notes.
+5
+User completes the task and taps &apos;Mark as Complete&apos;
+Checkmark animation plays. Task turns green on the roadmap. &apos;Next Task&apos; button appears. Employability Index updates in background.
+6
+User taps &apos;Next Task&apos;
+Navigate to next task in today&apos;s plan. Repeat until all of today&apos;s tasks are complete.
+7
+User completes all tasks for the day
+Celebration screen appears: &apos;Day 3 Complete! You&apos;re on a 3-day streak! ðŸŽ‰&apos;. Streak counter shown. Navigate back to Roadmap View.
+4.4  Hands-On Practice Screen
+Practice
+SCREEN: Hands-On Practice
+Practice exercise tied to current roadmap topic
+Exercise types rotate: Multiple Choice Quiz | Code Challenge | Fill-in-the-Blank | Drag-to-Match
+Question text rendered in user&apos;s language
+Code editor (for code challenges): syntax-highlighted, mobile-friendly
+Submit Answer button
+Hint button (costs 1 hint token â€” user has 5/day)
+Skip button (marks as skipped, doesn&apos;t count as complete)
+#
+User Action
+System Response / What Happens
+1
+User sees a multiple-choice question (e.g., &apos;Which AWS service provides serverless compute?&apos;)
+4 answer options displayed as tappable cards. No timer shown (low-pressure environment).
+2
+User taps an answer option
+Option highlights in blue. &apos;Submit Answer&apos; button activates.
+3
+User taps &apos;Submit Answer&apos;
+Correct answer: card turns green, confetti burst, score +10 XP shown. Wrong answer: card turns red, correct answer highlighted green, explanation shown in user&apos;s language.
+4
+User reads the explanation after a wrong answer
+Explanation card shows: correct answer, why it&apos;s correct, link to review the concept in the roadmap.
+5
+User taps hint before answering
+Hint card slides up with a clue. Hint token counter decrements by 1. &apos;Hints today: 4/5&apos;.
+6
+User completes a code challenge
+Code editor shown. User writes code. Taps &apos;Run Code&apos;. Code executes in a sandboxed environment. Output shown below editor. Pass/Fail status shown.
+7
+User completes all practice exercises for the session
+Session summary card: X correct, Y incorrect, +Z XP earned. &apos;Back to Roadmap&apos; button.
+PHASE 5: CODE DEBUG EXPLAINER
+Code Input â†’ Error Detection â†’ Multilingual Explanation â†’ Follow-up Practice
+5.1  Code Debug Entry Point
+Accessible via: bottom navigation &apos;Practice&apos; tab â†’ &apos;Debug My Code&apos; button, OR directly from within a roadmap coding task when an error is encountered.
+Code Debugger
+SCREEN: Code Debug
+Header: &apos;Debug My Code&apos;
+Language selector: Python | JavaScript | Java | C++ | SQL | Other
+Paste code area: large text area with monospace font, line numbers, syntax highlighting
+Describe your problem: text field in user&apos;s preferred language â€” &apos;What error are you seeing? (optional)&apos;
+&apos;Explain This Code&apos; CTA button
+Recent sessions list below (last 3 debug sessions with timestamps)
+#
+User Action
+System Response / What Happens
+1
+User selects programming language from selector
+Language selected, syntax highlighting in code area changes to match.
+2
+User pastes their code into the code area
+Code renders with syntax highlighting and line numbers. Character/line count shown.
+3
+User optionally types a problem description in their preferred language (e.g., in Hindi: &apos;à¤¯à¤¹ function à¤•à¤¾à¤® à¤¨à¤¹à¥€à¤‚ à¤•à¤° à¤°à¤¹à¥€ à¤¹à¥ˆ&apos;)
+Problem description saved. Will be used to provide more targeted explanation.
+4
+User taps &apos;Explain This Code&apos;
+Loading state: &apos;NEXURA is reading your code...&apos; (2â€“4 seconds). Navigate to Debug Results screen (Step 5.2).
+5.2  Code Debug Results Screen
+Debug Results
+SCREEN: Debug Results
+&apos;Error Found&apos; banner (red) OR &apos;No errors detected&apos; banner (green)
+Error summary card: error type (e.g., &apos;IndentationError&apos;), line number, the specific line highlighted
+Explanation section (in user&apos;s language): plain-language description of what went wrong
+&apos;Why did this happen?&apos; accordion section: root cause explanation with analogy
+&apos;How to fix it&apos; section: corrected code shown side-by-side with original, diff highlighted
+&apos;Try it yourself&apos; button: opens practice exercise on same concept
+&apos;Ask a follow-up&apos; button: opens Ask AI chat
+#
+User Action
+System Response / What Happens
+1
+Error detected â€” screen loads with red banner
+Error type badge shown (e.g., &apos;IndentationError&apos;, &apos;NameError&apos;, &apos;TypeError&apos;). Affected line number highlighted in original code.
+2
+User reads the error explanation (in their language)
+Explanation written in plain, beginner-friendly language. Technical terms explained in parentheses in English if primary language is regional.
+3
+User taps &apos;Why did this happen?&apos;
+Accordion expands with root cause + analogy. Example in Hindi: &apos;à¤¯à¤¹ à¤µà¥ˆà¤¸à¤¾ à¤¹à¥€ à¤¹à¥ˆ à¤œà¥ˆà¤¸à¥‡ à¤•à¤¿à¤¸à¥€ sentence à¤®à¥‡à¤‚ wrong grammar à¤¹à¥‹&apos;
+4
+User scrolls to &apos;How to fix it&apos; section
+Side-by-side code view: original (left, red highlight on error) and fixed (right, green highlight on correction).
+5
+User taps &apos;Copy Fixed Code&apos;
+Corrected code copied to clipboard. Toast: &apos;Fixed code copied!&apos;
+6
+User taps &apos;Try it yourself&apos;
+Navigate to Practice screen with an exercise specifically targeting the same error type.
+7
+User taps &apos;Ask a follow-up&apos;
+AI chat panel opens. User can ask further questions like &apos;What is indentation and why does Python care about it?&apos;
+8
+No error detected â€” screen loads with green banner
+AI explains what the code does, suggests potential improvements (non-breaking), and offers a harder version as a challenge.
+Multilingual Guarantee: 
+Every explanation, analogy, and follow-up response is served in the user&apos;s primary language setting. If a translation is unavailable for a very new technical term, the English term is used with a regional-language explanation in parentheses.
+PHASE 6: AI MOCK INTERVIEW
+Setup â†’ Recording â†’ Real-time Transcription â†’ AI Evaluation â†’ Feedback Report
+6.1  Interview Access &amp; Setup
+Accessible via: Bottom navigation &apos;Interview&apos; tab at any time, OR as a scheduled milestone in the Roadmap (e.g., &apos;Week 2, Day 5: Mock Interview #1&apos;).
+Interview Setup
+SCREEN: Interview Setup
+Header: &apos;AI Mock Interview&apos;
+Interview type selection: Technical | HR | Combined
+Difficulty level: Beginner | Intermediate | Advanced
+Number of questions slider: 5 / 10 / 15 / 20
+Target role shown (auto-filled from user&apos;s career goal, editable)
+Microphone test section: &apos;Test your mic&apos; button with visual audio waveform
+Language preference shown: &apos;Questions in: [user&apos;s language]&apos;
+&apos;Start Interview&apos; CTA button (disabled until mic test passes)
+#
+User Action
+System Response / What Happens
+1
+User arrives at Interview Setup screen
+System checks microphone permission. If not granted, shows permission request dialog.
+2
+Microphone permission not yet granted
+OS permission dialog: &apos;NEXURA would like to access your microphone&apos;. User taps Allow.
+3
+User taps &apos;Test your mic&apos;
+Audio input begins. Visual waveform animates with user&apos;s voice. &apos;Mic is working âœ“&apos; message appears when audio detected.
+4
+User selects interview type (e.g., Technical)
+Questions will focus on technical role-specific topics derived from the user&apos;s career goal and identified skill gaps.
+5
+User selects difficulty (e.g., Intermediate)
+AI will generate questions at intermediate level. Shown: &apos;Questions will cover core concepts with some problem-solving.&apos;
+6
+User sets number of questions to 10
+Estimated interview duration shown: &apos;~20â€“30 minutes&apos;.
+7
+User taps &apos;Start Interview&apos;
+3-second countdown: &apos;3... 2... 1... Begin!&apos; Navigate to Live Interview screen (Step 6.2).
+6.2  Live Interview Screen
+Live Interview
+SCREEN: Live Interview
+Full-screen, minimal, distraction-free UI
+AI avatar or animated microphone graphic at top
+Question displayed in large, clear text: &apos;Q3 of 10: Explain the difference between EC2 and Lambda.&apos;
+Question also read aloud by AI voice (optional, toggle-able)
+&apos;Record Answer&apos; button (large, prominent, tap to start/stop recording)
+Recording indicator: red pulsing dot + timer when recording
+&apos;Type instead&apos; option for users who cannot use voice
+Question navigator: &lt; Prev | 3 of 10 | Next &gt; (can navigate but not skip)
+Pause/Resume button (top right)
+#
+User Action
+System Response / What Happens
+1
+Question loads on screen
+Question text shown. If &apos;read aloud&apos; enabled, AI voice reads the question after a 1-second pause.
+2
+User reads / listens to the question
+User has unlimited time to read. No timer pressure. This is a safe practice environment.
+3
+User taps &apos;Record Answer&apos;
+Microphone activates. Red pulsing recording dot appears top-left. Timer starts: 0:00, 0:01, 0:02... Audio waveform visualiser shown.
+4
+User speaks their answer
+Real-time transcription runs in background (not shown to user to avoid distraction). Emotion signals captured: tone, pace, filler words.
+5
+User taps &apos;Record Answer&apos; again to stop recording
+Recording ends. Waveform stops. Toast: &apos;Answer recorded âœ“&apos;. &apos;Replay&apos; and &apos;Re-record&apos; options briefly appear (5 seconds).
+6
+User taps &apos;Replay&apos;
+Recorded audio plays back through speaker. User can hear themselves.
+7
+User taps &apos;Re-record&apos;
+Recording resets for this question. User can re-record up to 3 times per question.
+8
+User taps &apos;Type instead&apos;
+Text input field appears below question. User types their answer. Works identically for evaluation purposes.
+9
+User taps &apos;Next &gt;&apos;
+Next question loads. Progress advances: &apos;4 of 10&apos;. Repeat Steps 1â€“8 for all 10 questions.
+10
+User completes final question (Q10)
+Auto-navigate to Interview Completion screen (Step 6.3).
+11
+User taps Pause
+Recording pauses. Timer pauses. Overlay: &apos;Interview Paused â€” Tap to Resume&apos;. Session auto-resumes after 5 minutes of inactivity.
+DECISION POINT  
+Did user complete all questions?
+YES  â†’  Navigate to Interview Completion â†’ Feedback Report
+NO  â†’  User can resume from last answered question within 24 hours
+6.3  Interview Completion &amp; Processing Screen
+#
+User Action
+System Response / What Happens
+1
+All questions answered â€” completion screen shown
+&apos;Interview Complete! Processing your performance...&apos; shown with animated progress.
+2
+System processes all answers simultaneously
+Transcriptions finalised, emotion analysis computed, technical accuracy scored per question by LLM, composite score calculated.
+3
+Processing complete (~15 seconds)
+Navigate to Interview Feedback Report screen (Step 6.4).
+6.4  Interview Feedback Report Screen
+Interview Feedback
+SCREEN: Feedback Report
+Overall Interview Score: X / 10 (large, prominent, animated fill)
+Score breakdown donut chart: Technical Accuracy % | Communication % | Confidence %
+Per-question accordion list: Q1, Q2... each expandable
+Expanded question shows: user&apos;s transcribed answer, AI score (X/10), what was good (green), what was missing (red), suggested improvement
+Emotion analysis summary card: &apos;Your confidence level: Moderate. Pacing: Good. Filler words: 12 detected (aim for &lt; 5)&apos;
+Overall written feedback paragraph from AI (in user&apos;s language)
+&apos;Compare to last session&apos; button (if previous sessions exist)
+&apos;Practice weak areas&apos; CTA button
+&apos;Start New Interview&apos; button
+#
+User Action
+System Response / What Happens
+1
+Overall score animates in (e.g., 7.5 / 10)
+Score colour: &lt; 5 red, 5â€“7.5 amber, &gt; 7.5 green. Motivational message: &apos;Great progress! Up from 5.2 last session.&apos;
+2
+User reads score breakdown donut chart
+Hovering/tapping a section of the donut shows the component score (e.g., &apos;Technical Accuracy: 68%&apos;).
+3
+User taps Q3 accordion to expand
+User sees their transcribed answer for Q3, the AI&apos;s evaluation: &apos;You correctly identified Lambda as serverless but missed mentioning cold start latency â€” a key interview differentiator.&apos;
+4
+User reads emotion analysis card
+Filler word count highlighted. Tip shown: &apos;Try pausing for 1 second instead of saying &apos;um&apos;. Practice with our Confidence Builder.&apos;
+5
+User taps &apos;Practice weak areas&apos;
+Navigate to Practice screen (Phase 4) pre-filtered to topics where interview score was lowest.
+6
+User taps &apos;Compare to last session&apos;
+Side-by-side comparison of current session vs. previous: score progression, emotion improvements, specific topics that improved.
+7
+User taps &apos;Start New Interview&apos;
+Returns to Interview Setup screen (Step 6.1) for a fresh session.
+8
+Session auto-saved
+Interview session permanently saved to user&apos;s profile. Accessible any time from Profile â†’ Interview History.
+PHASE 7: DASHBOARD &amp; EMPLOYABILITY SCORE
+Home Dashboard â†’ Employability Index â†’ Progress Graph â†’ Recommendations
+7.1  Home Dashboard â€” Active State
+After the user has completed at least one full analysis cycle (resume â†’ gap â†’ roadmap â†’ practice â†’ interview), the Home Dashboard transforms from an empty state into a rich, data-driven hub.
+Dashboard â€” Active
+SCREEN: Dashboard (Active)
+Top section: Employability Index Score gauge (circular, 0â€“100, colour-coded)
+Score change indicator: &apos;+4 points since last week&apos; or &apos;-2 points&apos; (with arrow)
+Greeting with streak: &apos;Day 7 streak! Keep it up, [Name] ðŸ”¥&apos;
+Quick action cards row: Resume | Roadmap | Interview | Debug
+Today&apos;s Tasks card: shows today&apos;s 3 tasks with completion status
+Recent Activity feed: last 5 actions with timestamps
+Upcoming milestone card: &apos;Interview #2 â€” 3 days away&apos;
+Bottom navigation: Home | Roadmap | Practice | Interview | Profile
+#
+User Action
+System Response / What Happens
+1
+User opens app on any day after first cycle completed
+Dashboard shows current Employability Score and all data populated.
+2
+User taps Employability Score gauge
+Navigate to full Employability Index Detail screen (Step 7.2).
+3
+User taps a quick action card (e.g., &apos;Roadmap&apos;)
+Navigate to Roadmap View screen (Phase 4, Step 4.2).
+4
+User taps &apos;Today&apos;s Tasks&apos; card
+Navigate to today&apos;s first task in Daily Task Detail screen (Phase 4, Step 4.3).
+5
+User taps an item in the Recent Activity feed
+Navigate to the relevant screen (e.g., tapping &apos;Completed Q3 Mock Interview&apos; â†’ Interview Feedback Report for that session).
+6
+User taps bottom nav &apos;Practice&apos;
+Navigate to Practice hub showing all available exercises, quizzes, and Debug My Code.
+7
+User taps bottom nav &apos;Interview&apos;
+Navigate to Interview Setup screen.
+8
+User taps bottom nav &apos;Profile&apos;
+Navigate to Profile &amp; Settings screen (Phase 8).
+7.2  Employability Index Detail Screen
+Employability Index
+SCREEN: Employability Index
+Full-screen score breakdown
+Large animated gauge: current score (e.g., 67/100)
+Score label: &apos;Job Readiness: Developing â†’ Employable â†’ Ready&apos;
+Score history line chart: X-axis = dates, Y-axis = score, interactive data points
+Breakdown table: component scores (Skill Gap Score | Roadmap Progress | Interview Average | Practice XP)
+Transparent scoring: &apos;How is this calculated?&apos; accordion, explains weights
+Next-step recommendations list: &apos;3 actions to boost your score by +8 points&apos;
+&apos;Upload new JD&apos; button to re-run analysis for a different role
+#
+User Action
+System Response / What Happens
+1
+User lands on Employability Index screen
+Score gauge animates to current value. All historical data loaded.
+2
+User interacts with line chart
+Tapping any data point shows: date, score on that date, what event caused the change (e.g., &apos;Completed Week 2 Roadmap&apos;, &apos;Mock Interview #1: +3 points&apos;).
+3
+User taps &apos;How is this calculated?&apos; accordion
+Expands to show exact formula: Skill Gap Readiness (30%) + Roadmap Completion (25%) + Mock Interview Average (30%) + Practice XP (15%). Values visible for user&apos;s account.
+4
+User reads Next-Step Recommendations
+3 specific recommendations shown with estimated score boost. E.g., &apos;Complete the AWS IAM hands-on lab â†’ +2 points&apos;, &apos;Take Mock Interview #3 â†’ +4 points (based on your current trajectory)&apos;.
+5
+User taps a recommendation
+Navigates directly to the relevant activity (e.g., tapping &apos;Take Mock Interview #3&apos; â†’ Interview Setup screen).
+6
+User taps &apos;Upload new JD&apos;
+Navigate to JD Upload screen (Phase 3, Step 3.3) to re-analyse against a different job description. Score re-calculated after new analysis.
+PHASE 8: ITERATION &amp; THE ONGOING LOOP
+Push Notifications â†’ Re-entry â†’ Roadmap Adaptation â†’ New JD Upload â†’ Profile &amp; Settings
+8.1  Push Notification Re-entry Flows
+NEXURA uses smart push notifications to bring users back into the app at the right moment. Each notification type leads to a specific, deep-linked screen.
+#
+User Action
+System Response / What Happens
+1
+Daily Learning Reminder notification fires at user&apos;s set time
+&apos;Your Day 8 tasks are waiting! 45 min to complete today&apos;s roadmap.&apos; Tapping â†’ opens Today&apos;s Task Detail screen directly.
+2
+Streak at-risk notification fires (user hasn&apos;t opened app today)
+&apos;Your 6-day streak ends in 3 hours! Complete 1 task to keep it alive ðŸ”¥&apos; Tapping â†’ opens Today&apos;s first task.
+3
+Milestone notification fires when user reaches a roadmap week completion
+&apos;Week 2 Complete! You&apos;ve covered AWS S3, EC2, and IAM. Ready for your Mock Interview milestone?&apos; Tapping â†’ Interview Setup.
+4
+Employability Score update notification fires after any scored activity
+&apos;Your Employability Score just changed: 67 â†’ 71 (+4). See what improved!&apos; Tapping â†’ Employability Index Detail screen.
+5
+Weekly Progress Summary notification fires every Sunday
+&apos;This week: 5/7 tasks done, 1 mock interview, +6 score points. Keep it up!&apos; Tapping â†’ Dashboard.
+6
+Roadmap expiry notification fires 3 days before plan end date
+&apos;Your 30-day plan ends in 3 days! You&apos;ve completed 85%. Push to finish or extend to 60 days.&apos; Tapping â†’ Roadmap View.
+8.2  Roadmap Adaptation â€” When Performance Changes
+The system continuously monitors performance and adapts the roadmap without the user needing to do anything manually.
+#
+User Action
+System Response / What Happens
+1
+User completes a practice session with &gt; 85% score on a topic
+System detects high performance. Next day&apos;s tasks for that topic are skipped or replaced with advanced content. In-app toast: &apos;You aced AWS S3! We&apos;ve advanced your roadmap.&apos;
+2
+User scores &lt; 50% on a practice quiz three times in a row
+System detects struggle. Next day&apos;s tasks replaced with foundational content for the same topic. Toast: &apos;Looks like AWS IAM is tricky. We&apos;ve added some foundational exercises.&apos;
+3
+User misses 3 consecutive days
+System simplifies next 2 days of tasks to shorter, 15-minute exercises to reduce friction. Notification: &apos;Welcome back! We&apos;ve lightened today&apos;s load.&apos;
+4
+User completes roadmap early
+Celebration screen + option to: (a) extend plan with advanced topics, (b) start prep for a different role, (c) focus on mock interviews.
+DECISION POINT  
+Has the user completed their roadmap plan?
+YES  â†’  Celebration + offer to extend or start new role prep
+NO  â†’  Continue daily loop: Notification â†’ Open App â†’ Today&apos;s Tasks â†’ Practice â†’ Close
+8.3  Uploading a New Resume or Job Description
+Users can update their profile at any time as they apply for different roles. This re-triggers the full analysis cycle.
+#
+User Action
+System Response / What Happens
+1
+User navigates to Profile â†’ &apos;My Documents&apos;
+Shows: current resume (thumbnail + upload date), current JD (title + upload date).
+2
+User taps &apos;Update Resume&apos;
+Navigate to Resume Upload screen. New file upload flow as per Phase 3, Step 3.2.
+3
+User taps &apos;Upload New Job Description&apos;
+Navigate to JD Upload screen. New JD entered as per Phase 3, Step 3.3.
+4
+User taps &apos;Re-run Analysis&apos;
+Full analysis re-runs. New Skill Gap Results generated. User presented with: &apos;New analysis complete â€” your readiness for [new role] is X%&apos;. New roadmap offered.
+5
+User chooses to keep existing roadmap or generate a new one
+If new roadmap selected â†’ Roadmap Configuration screen. Existing roadmap preserved in history.
+8.4  Profile &amp; Settings Screen
+Profile &amp; Settings
+SCREEN: Profile
+User avatar + name + email
+Career Goal tags (editable)
+Stats row: Days Active | Tasks Completed | Interviews Done | XP Earned
+Sections: My Documents | Interview History | My Notes | Roadmap History
+Settings: Language Preference | Notification Settings | Privacy &amp; Data | Account Security | Delete Account
+Help &amp; Support link
+Log Out button
+#
+User Action
+System Response / What Happens
+1
+User taps &apos;My Documents&apos;
+Shows resume history and JD history. Each version accessible. &apos;Set as current&apos; option for each.
+2
+User taps &apos;Interview History&apos;
+List of all past mock interview sessions with date, score, and &apos;View Report&apos; button. Tapping &apos;View Report&apos; â†’ Interview Feedback Report for that session.
+3
+User taps &apos;My Notes&apos;
+All personal notes taken during learning tasks, organised by topic.
+4
+User taps &apos;Language Preference&apos;
+Language selector as per Phase 2.5. Change takes effect immediately across entire app.
+5
+User taps &apos;Notification Settings&apos;
+All notification toggles and time picker as per Phase 2.6.
+6
+User taps &apos;Delete Account&apos;
+Warning modal: &apos;This will permanently delete all your data including resume, roadmap, and interview history. This cannot be undone.&apos; Two-step confirmation: type &apos;DELETE&apos; then confirm.
+7
+User taps &apos;Log Out&apos;
+Confirmation dialog: &apos;Are you sure you want to log out?&apos; Confirm â†’ session cleared â†’ navigate to Welcome Screen (Phase 1.3).
+8.5  Return Login Flow (Existing User)
+#
+User Action
+System Response / What Happens
+1
+Existing user opens the app after being logged out
+Splash screen â†’ Welcome Screen. &apos;Already have an account? Log In&apos; is shown.
+2
+User taps &apos;Log In&apos;
+Login screen: Email and Password fields, &apos;Show password&apos; toggle, &apos;Forgot Password?&apos; link, &apos;Continue with Google&apos; button.
+3
+User enters email and password and taps &apos;Log In&apos;
+System authenticates. On success â†’ navigate directly to Home Dashboard (active state). On fail â†’ &apos;Incorrect email or password&apos; shown. After 5 failed attempts â†’ account temporarily locked for 30 minutes.
+4
+User taps &apos;Forgot Password?&apos;
+Email entry screen: &apos;Enter your registered email&apos;. User submits â†’ OTP sent â†’ OTP verification screen (same as Phase 2.2) â†’ New Password entry screen â†’ Password updated â†’ Login screen with success toast.
+5
+User taps &apos;Continue with Google&apos;
+Google OAuth flow. On success â†’ navigate to Dashboard.
+Complete User Journey â€” Linear Summary
+The table below maps the entire linear user journey from first open to job placement â€” every major screen in order.
+#
+Screen
+What Happens
+1
+App Store / Web
+User discovers and installs NEXURA
+2
+Splash Screen
+App initialises, checks auth state
+3
+Welcome Screen
+User chooses language, taps Get Started
+4
+Registration Screen
+User creates account with email + password
+5
+Email Verification
+User enters 6-digit OTP from email
+6
+Profile Step 1: Personal Info
+College, degree, year, city, state
+7
+Profile Step 2: Career Goal
+User selects target career tracks
+8
+Profile Step 3: Language
+User sets primary + secondary languages
+9
+Profile Step 4: Notifications
+User sets reminder preferences, grants permission
+10
+App Tour
+4-card swipeable tour of key features
+11
+Dashboard (Empty State)
+First dashboard view, CTA to upload resume
+12
+Resume Upload
+User uploads PDF/DOCX resume
+13
+JD Upload
+User pastes or uploads job description
+14
+Analysis Loading
+AI runs in background (~10s)
+15
+Skill Gap Results
+Readiness Score, gap list, bar chart, strengths
+16
+Roadmap Configuration
+User picks 30/60-day plan, daily commitment
+17
+Roadmap View
+Weekly timeline, today highlighted
+18
+Daily Task Detail
+Content (video/text/lab), Mark Complete, Ask AI
+19
+Hands-on Practice
+MCQ, code challenge, quiz for each topic
+20
+Code Debug Explainer
+Paste code â†’ error explained in local language
+21
+Debug Results
+Error found, root cause, fix shown, practice offered
+22
+Interview Setup
+Interview type, difficulty, mic test
+23
+Live Interview
+Question by question, voice recording, 10 questions
+24
+Interview Processing
+AI evaluates all answers (~15s)
+25
+Interview Feedback Report
+Score, per-question feedback, emotion analysis
+26
+Dashboard (Active State)
+Employability Score live, today&apos;s tasks, quick actions
+27
+Employability Index Detail
+Full score breakdown, history chart, recommendations
+28
+Push Notification Re-entry
+Daily reminder â†’ Today&apos;s Tasks; Milestone â†’ Interview
+29
+Roadmap Adaptation
+Auto-adjusts difficulty based on performance
+30
+Profile &amp; Settings
+Documents, history, language, notifications, account
+31
+Upload New JD
+Re-run analysis for a different target role
+32
+Return Login
+Existing user logs back in securely
+End of NEXURA App Flow Document  â€”  
+From First Open to Mission Accomplished
+Team: Divas of AI  |  Lead: Akshaya M  |  AWS AI for Bharat Hackathon
